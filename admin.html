@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Admin · PlatiApp</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Geist+Mono:wght@400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#FAF7F2;--bg2:#F0EBE2;--bg3:#E2DBD0;
+  --ink:#1C1917;--mist:#9B9387;--faint:#C4B9A8;
+  --forest:#1B4332;--forest-mid:#2D6A4F;
+  --mint:#52B788;--mint-bright:#74C69D;
+  --clay:#B5621E;--lavender:#7F77DD;--blue:#378ADD;--card:#fff;
+  --t:.3s ease;
+  --font-brand:'Marcellus',serif;--font-ui:'Outfit',sans-serif;--font-code:'Geist Mono',monospace;
+  --r:8px;--rl:12px;--rxl:18px;
+}
+[data-theme="dark"]{
+  --bg:#0F0E0C;--bg2:#181611;--bg3:#252218;
+  --ink:#F0EAE0;--mist:#8A8070;--faint:#3A3730;
+  --forest:#52B788;--forest-mid:#74C69D;
+  --mint:#74C69D;--mint-bright:#95D9B8;
+  --clay:#D4845A;--lavender:#9F97E8;--blue:#5BA3E8;--card:#1E1C18;
+}
+body{font-family:var(--font-ui);background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:80px;transition:background var(--t),color var(--t);}
+.hdr{background:var(--bg);border-bottom:0.5px solid var(--bg3);position:sticky;top:0;z-index:50;transition:background var(--t),border-color var(--t);}
+.hdr-inner{max-width:940px;margin:0 auto;padding:.875rem 1.25rem;display:flex;justify-content:space-between;align-items:center;}
+.lw{display:flex;align-items:center;gap:9px;}
+.li{width:32px;height:32px;border-radius:9px;background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background var(--t);}
+.brand{font-family:var(--font-brand);font-size:20px;color:var(--forest);letter-spacing:.3px;transition:color var(--t);}
+.brand em{color:var(--mint);font-style:italic;}
+.tagline{font-size:10px;color:var(--mist);margin-top:2px;}
+.hdr-right{display:flex;align-items:center;gap:8px;}
+.admin-pill{font-family:var(--font-code);font-size:10px;color:var(--forest-mid);background:#E8F5EE;padding:3px 9px;border-radius:4px;border:0.5px solid #C3E6D5;}
+.theme-btn{background:none;border:0.5px solid var(--bg3);border-radius:8px;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--mist);transition:all var(--t);}
+.theme-btn:hover{border-color:var(--forest);color:var(--forest);}
+.logout-btn{background:none;border:0.5px solid var(--bg3);padding:5px 12px;border-radius:var(--r);font-size:12px;color:var(--mist);cursor:pointer;font-family:var(--font-ui);transition:all var(--t);}
+.logout-btn:hover{color:var(--clay);border-color:var(--clay);}
+.wrap{max-width:940px;margin:0 auto;padding:1.25rem;}
+/* METRICS */
+.mets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:1.25rem;}
+.met{background:var(--card);border:0.5px solid var(--bg3);border-radius:var(--rl);padding:1rem;position:relative;overflow:hidden;transition:all var(--t);}
+.met-accent{position:absolute;top:0;left:0;right:0;height:3px;}
+.met-v{font-family:var(--font-brand);font-size:2rem;color:var(--ink);line-height:1;margin-bottom:2px;}
+.met-l{font-size:10px;color:var(--mist);text-transform:uppercase;letter-spacing:.4px;font-family:var(--font-code);}
+.met-trend{font-size:10px;margin-top:4px;}
+/* TABS */
+.tabs{display:flex;border-bottom:0.5px solid var(--bg3);margin-bottom:1.25rem;overflow-x:auto;}
+.tab{padding:9px 18px;font-size:13px;color:var(--mist);cursor:pointer;border:none;border-bottom:2px solid transparent;background:none;margin-bottom:-.5px;font-family:var(--font-ui);white-space:nowrap;}
+.tab.on{color:var(--forest);border-bottom-color:var(--forest);font-weight:500;}
+/* SEARCH/ADD */
+.sbar{display:flex;gap:10px;margin-bottom:1.25rem;align-items:center;}
+.sbar input{flex:1;font-family:var(--font-ui);font-size:13px;padding:8px 12px;border:0.5px solid var(--bg3);border-radius:var(--r);background:var(--card);color:var(--ink);outline:none;transition:all var(--t);}
+.sbar input:focus{border-color:var(--forest);}
+.abtn{background:var(--forest);color:#fff;border:none;padding:8px 14px;border-radius:var(--r);font-size:13px;cursor:pointer;white-space:nowrap;font-weight:500;font-family:var(--font-ui);transition:background var(--t);}
+.abtn:hover{background:var(--forest-mid);}
+/* TABLE */
+.slbl{font-family:var(--font-code);font-size:9px;color:var(--mist);letter-spacing:.5px;text-transform:uppercase;margin:1.25rem 0 .75rem;}
+.slbl:first-child{margin-top:0;}
+.tbl-wrap{background:var(--card);border:0.5px solid var(--bg3);border-radius:var(--rl);overflow:hidden;margin-bottom:.5rem;transition:background var(--t),border-color var(--t);}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{text-align:left;padding:9px 12px;color:var(--mist);font-weight:400;border-bottom:0.5px solid var(--bg3);font-size:10px;white-space:nowrap;font-family:var(--font-code);letter-spacing:.3px;}
+td{padding:10px 12px;border-bottom:0.5px solid var(--bg3);color:var(--ink);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--bg2);}
+.cod-link{cursor:pointer;color:var(--forest-mid);font-family:var(--font-code);font-size:11px;font-weight:500;border-bottom:1px dotted var(--mint);}
+.cod-link:hover{color:var(--forest);}
+.esp-cell{font-family:var(--font-brand);font-style:italic;font-size:13px;}
+.sub-cell{font-size:11px;color:var(--mist);}
+.dias-cell{font-family:var(--font-code);font-size:11px;color:var(--mist);}
+.alerta-dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--clay);margin-right:3px;vertical-align:middle;}
+.chip-code{font-family:var(--font-code);font-size:10px;color:var(--forest-mid);background:#E8F5EE;padding:2px 7px;border-radius:3px;border:0.5px solid #C3E6D5;}
+/* FORM */
+.fcard{background:var(--card);border:0.5px solid var(--bg3);border-radius:var(--rl);padding:1.25rem;margin-bottom:1.25rem;transition:background var(--t),border-color var(--t);}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fg{display:flex;flex-direction:column;gap:4px;}
+.fg label{font-size:10px;color:var(--mist);font-family:var(--font-code);text-transform:uppercase;letter-spacing:.3px;}
+.fg input,.fg select,.fg textarea{font-family:var(--font-ui);font-size:13px;padding:8px 10px;border:0.5px solid var(--bg3);border-radius:var(--r);background:var(--bg);color:var(--ink);outline:none;width:100%;transition:all var(--t);}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--forest);background:var(--card);}
+.fg textarea{resize:vertical;min-height:52px;}
+.fc12{grid-column:1/-1;}
+.fact{display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap;}
+.bsave{background:var(--forest);color:#fff;border:none;padding:8px 18px;border-radius:var(--r);font-size:13px;cursor:pointer;font-weight:500;font-family:var(--font-ui);transition:background var(--t);}
+.bsave:hover{background:var(--forest-mid);}
+.bcan{background:none;border:0.5px solid var(--bg3);padding:8px 14px;border-radius:var(--r);font-size:13px;cursor:pointer;color:var(--mist);font-family:var(--font-ui);}
+.verr{font-size:12px;color:#A32D2D;margin-top:6px;display:none;}
+.uzone{border:1px dashed var(--faint);border-radius:var(--r);padding:.875rem;text-align:center;cursor:pointer;background:var(--bg);}
+.uzone:hover{background:var(--bg2);}
+.uzone input[type=file]{display:none;}
+.ulbl{font-size:12px;color:var(--mist);}
+.ulbl strong{color:var(--forest-mid);}
+.ipwrap{position:relative;display:inline-block;margin-top:.5rem;width:100%;}
+.ipthumb{width:100%;max-height:110px;object-fit:cover;border-radius:var(--r);display:block;}
+.iprmv{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.5);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.crmv{display:flex;align-items:center;gap:8px;font-size:12px;}
+.crmv button{font-size:11px;padding:3px 10px;cursor:pointer;border-radius:4px;border:0.5px solid var(--bg3);background:none;color:var(--mist);font-family:var(--font-ui);}
+.crmv .yes{background:#FCEBEB;color:#A32D2D;border-color:#F09595;}
+.dbtn{background:none;border:none;cursor:pointer;color:var(--faint);font-size:13px;padding:2px 6px;border-radius:4px;}
+.dbtn:hover{color:#A32D2D;background:#FCEBEE;}
+.empty{text-align:center;padding:3rem 1rem;color:var(--faint);font-size:14px;line-height:1.8;}
+/* MODAL */
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:1.5rem 1rem;z-index:200;overflow-y:auto;}
+.modal{background:var(--bg);border-radius:var(--rxl);border:0.5px solid var(--bg3);width:100%;max-width:680px;transition:background var(--t),border-color var(--t);}
+.mhdr{background:var(--forest);border-radius:var(--rxl) var(--rxl) 0 0;padding:1.25rem 1.5rem 1.125rem;transition:background var(--t);}
+.mhdr-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.mcod{font-family:var(--font-code);font-size:12px;color:var(--mint-bright);font-weight:500;letter-spacing:.5px;margin-bottom:4px;}
+.mesp{font-family:var(--font-brand);font-style:italic;font-size:20px;color:#fff;line-height:1.2;}
+.mclose{background:rgba(255,255,255,.1);border:none;border-radius:50%;width:28px;height:28px;font-size:16px;cursor:pointer;color:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;}
+.mclose:hover{background:rgba(255,255,255,.2);color:#fff;}
+.mchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.mchip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 6px;border-radius:4px;background:rgba(255,255,255,.1);}
+.mchip-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.mchip-txt{font-size:10px;color:rgba(255,255,255,.8);font-family:var(--font-ui);}
+.mchip-code{font-family:var(--font-code);font-size:10px;color:var(--mint-bright);background:rgba(116,198,157,.15);padding:2px 7px;border-radius:3px;}
+.mchip-days{font-family:var(--font-code);font-size:10px;color:rgba(255,255,255,.5);padding:2px 7px;background:rgba(255,255,255,.07);border-radius:3px;}
+.mtabs{display:flex;padding:0 1.5rem;gap:1.25rem;background:var(--card);border-bottom:0.5px solid var(--bg3);transition:background var(--t),border-color var(--t);}
+.mtab{padding:10px 0;font-size:12px;color:var(--mist);cursor:pointer;border:none;border-bottom:2px solid transparent;background:none;margin-bottom:-.5px;font-family:var(--font-ui);}
+.mtab.on{color:var(--forest);border-bottom-color:var(--forest);font-weight:500;}
+.mbody{padding:1.25rem 1.5rem 1.5rem;background:var(--bg);border-radius:0 0 var(--rxl) var(--rxl);transition:background var(--t);}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem;}
+.irow{background:var(--card);border-radius:var(--r);padding:.625rem .875rem;border:0.5px solid var(--bg3);transition:background var(--t),border-color var(--t);}
+.ilbl{font-size:9px;color:var(--faint);font-family:var(--font-code);text-transform:uppercase;letter-spacing:.3px;}
+.ival{font-size:13px;color:var(--ink);margin-top:3px;}
+/* COUNT */
+.csec{background:var(--card);border-radius:var(--rl);border:0.5px solid var(--bg3);padding:1rem;margin-bottom:1rem;transition:background var(--t),border-color var(--t);}
+.csec-t{font-family:var(--font-code);font-size:9px;color:var(--mist);text-transform:uppercase;letter-spacing:.4px;margin-bottom:.75rem;}
+.cnums{display:flex;gap:8px;margin-bottom:.875rem;}
+.cbox{flex:1;text-align:center;background:var(--bg);border-radius:var(--r);padding:.625rem .5rem;border:0.5px solid var(--bg3);transition:background var(--t),border-color var(--t);}
+.cbox-v{font-family:var(--font-brand);font-size:28px;color:var(--ink);line-height:1;}
+.cbox-l{font-size:9px;color:var(--mist);margin-top:3px;text-transform:uppercase;letter-spacing:.3px;}
+.cacts{display:flex;gap:8px;flex-wrap:wrap;}
+.bbaja{background:none;border:0.5px solid var(--bg3);padding:6px 14px;border-radius:var(--r);font-size:12px;cursor:pointer;color:var(--mist);font-family:var(--font-ui);transition:all var(--t);}
+.bbaja:hover{background:#FCEBEE;color:#A32D2D;border-color:#F09595;}
+.bven{background:var(--forest);color:#fff;border:none;padding:7px 16px;border-radius:var(--r);font-size:12px;cursor:pointer;font-weight:500;font-family:var(--font-ui);transition:background var(--t);}
+.bven:hover{background:var(--forest-mid);}
+.sform{background:var(--bg);border:0.5px solid var(--bg3);border-radius:var(--rl);padding:1rem;margin-top:.875rem;transition:background var(--t),border-color var(--t);}
+.sform-t{font-family:var(--font-code);font-size:9px;color:var(--forest-mid);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem;}
+/* HISTORY */
+.htitle{font-family:var(--font-code);font-size:9px;color:var(--mist);margin-bottom:.875rem;text-transform:uppercase;letter-spacing:.4px;}
+.hlist{display:flex;flex-direction:column;}
+.hitem{display:flex;gap:10px;padding:.875rem 0;border-bottom:0.5px solid var(--bg3);}
+.hitem:last-child{border-bottom:none;}
+.hline{display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+.hdot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.hconn{width:1px;background:var(--bg3);flex:1;min-height:12px;margin:3px 0;}
+.hbody{flex:1;min-width:0;}
+.hfecha{font-family:var(--font-code);font-size:10px;color:var(--faint);margin-bottom:3px;}
+.htxt{font-size:13px;color:var(--ink);line-height:1.5;}
+.himg{margin-top:8px;width:100%;max-height:220px;object-fit:cover;border-radius:var(--r);cursor:pointer;border:0.5px solid var(--bg3);}
+.ggrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.gimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);cursor:pointer;border:0.5px solid var(--bg3);}
+.gcap{font-family:var(--font-code);font-size:9px;color:var(--faint);margin-top:3px;text-align:center;}
+.neblock{margin-top:1rem;background:var(--card);border-radius:var(--rl);border:0.5px solid var(--bg3);padding:1rem;transition:background var(--t),border-color var(--t);}
+.netitle{font-family:var(--font-code);font-size:9px;color:var(--mist);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.4px;}
+.nerow{display:flex;gap:8px;align-items:flex-end;}
+.nerow textarea{flex:1;font-family:var(--font-ui);font-size:13px;padding:8px 10px;border:0.5px solid var(--bg3);border-radius:var(--r);background:var(--bg);color:var(--ink);outline:none;resize:vertical;min-height:52px;transition:all var(--t);}
+.nerow textarea:focus{border-color:var(--forest);background:var(--card);}
+.nebtns{display:flex;flex-direction:column;gap:6px;}
+.nebtns button{font-size:12px;padding:7px 10px;border-radius:var(--r);cursor:pointer;white-space:nowrap;font-family:var(--font-ui);}
+.breg{background:var(--forest);color:#fff;border:none;font-weight:500;}
+.bfoto{background:none;border:0.5px solid var(--bg3);color:var(--mist);}
+.nprev{margin-top:.75rem;}
+.nprev img{width:100%;max-height:90px;object-fit:cover;border-radius:var(--r);}
+.nprevrow{display:flex;align-items:center;gap:6px;margin-top:4px;}
+.nprevrow span{font-size:11px;color:var(--mist);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nprevrow button{font-size:11px;background:none;border:none;color:#A32D2D;cursor:pointer;}
+/* CLIENTES */
+.client-row{display:flex;align-items:center;gap:12px;padding:.875rem 1rem;border-bottom:0.5px solid var(--bg3);background:var(--card);transition:background var(--t),border-color var(--t);}
+.client-row:first-child{border-radius:var(--rl) var(--rl) 0 0;}
+.client-row:last-child{border-bottom:none;border-radius:0 0 var(--rl) var(--rl);}
+.client-avatar{width:36px;height:36px;border-radius:50%;background:#E8F5EE;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font-brand);font-size:14px;color:var(--forest-mid);}
+.client-info{flex:1;min-width:0;}
+.client-name{font-size:13px;font-weight:500;color:var(--ink);}
+.client-email{font-size:11px;color:var(--mist);font-family:var(--font-code);}
+.client-plants{font-size:11px;color:var(--mint);font-weight:500;}
+.assign-btn{background:none;border:0.5px solid var(--bg3);padding:5px 12px;border-radius:var(--r);font-size:11px;cursor:pointer;color:var(--mist);font-family:var(--font-ui);transition:all var(--t);}
+.assign-btn:hover{background:var(--forest);color:#fff;border-color:var(--forest);}
+/* CHARTS */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+.ccrd{background:var(--card);border:0.5px solid var(--bg3);border-radius:var(--rl);padding:1.25rem;transition:background var(--t),border-color var(--t);}
+.ctitle{font-family:var(--font-code);font-size:10px;color:var(--mist);margin-bottom:.875rem;text-transform:uppercase;letter-spacing:.4px;}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:.75rem;}
+.legitem{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mist);}
+.legdot{width:9px;height:9px;border-radius:2px;flex-shrink:0;}
+/* COUNT MODAL */
+.covl{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:300;padding:1rem;}
+.cmod{background:var(--bg);border-radius:var(--rl);border:0.5px solid var(--bg3);padding:1.5rem;width:100%;max-width:300px;transition:background var(--t),border-color var(--t);}
+.cmod-t{font-family:var(--font-brand);font-size:18px;color:var(--forest);margin-bottom:.25rem;}
+.cmod-s{font-size:13px;color:var(--mist);margin-bottom:1.25rem;line-height:1.5;}
+.cmod input[type=number]{width:100%;font-family:var(--font-brand);font-size:32px;text-align:center;padding:.5rem;border-radius:var(--r);border:0.5px solid var(--bg3);background:var(--card);color:var(--forest);outline:none;}
+/* LB */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:400;cursor:pointer;}
+.lb img{max-width:92vw;max-height:88vh;border-radius:var(--r);object-fit:contain;}
+/* BNAV */
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:0.5px solid var(--bg3);z-index:100;transition:background var(--t),border-color var(--t);}
+.bnav-inner{display:flex;max-width:940px;margin:0 auto;}
+.bni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 14px;cursor:pointer;border:none;background:none;}
+.bni-lbl{font-size:9px;color:var(--faint);font-family:var(--font-ui);}
+.bni.on .bni-lbl{color:var(--forest);font-weight:500;}
+.tl-sep{font-family:var(--font-code);font-size:9px;color:var(--faint);text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:8px;margin:1rem 0 .625rem;}
+.tl-sep::after{content:'';flex:1;height:0.5px;background:var(--bg3);}
+@media(max-width:640px){
+  .bnav{display:block;}body{padding-bottom:72px;}
+  .tabs{display:none;}
+  .mets{grid-template-columns:1fr 1fr;}
+  .fgrid{grid-template-columns:1fr;}
+  .cgrid{grid-template-columns:1fr;}
+  .igrid{grid-template-columns:1fr;}
+  .nerow{flex-direction:column;}.nebtns{flex-direction:row;}
+  .cnums{gap:6px;}.wrap{padding:1rem;}
+  table{font-size:12px;}th,td{padding:8px 10px;}
+}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="lw">
+      <div class="li"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1.5C6 1.5 3.5 4 3.5 6.5c0 3.5 3 5.5 5.5 9 2.5-3.5 5.5-5.5 5.5-9C14.5 4 12 1.5 9 1.5z" fill="white" opacity=".92"/><path d="M9 5.5v7M6.5 9h5" stroke="#52B788" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div><div class="brand">Plati<em>App</em></div><div class="tagline">Panel de administración</div></div>
+    </div>
+    <div class="hdr-right">
+      <span class="admin-pill">Admin</span>
+      <button class="theme-btn" onclick="toggleTheme()">
+        <svg id="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" style="display:none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg id="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button class="logout-btn" onclick="doLogout()">Salir</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="mets" id="mets"></div>
+  <div class="tabs" id="main-tabs">
+    <button class="tab on" onclick="goTab('lotes',this)">Mis lotes</button>
+    <button class="tab" onclick="goTab('plantas',this)">Plantas</button>
+    <button class="tab" onclick="goTab('clientes',this)">Clientes</button>
+    <button class="tab" onclick="goTab('stats',this)">Estadísticas</button>
+  </div>
+
+  <!-- LOTES -->
+  <div id="tab-lotes">
+    <div class="sbar">
+      <input type="text" placeholder="Buscar especie o código…" id="srch" oninput="renderLotes()"/>
+      <button class="abtn" id="btn-add" onclick="toggleForm()">+ Nuevo lote</button>
+    </div>
+    <div id="fwrap" style="display:none;">
+      <div class="fcard">
+        <div class="fgrid">
+          <div class="fg"><label>Código *</label><input type="text" id="f-cod" placeholder="ESP-2603-STD"/></div>
+          <div class="fg"><label>Fecha de siembra</label><input type="date" id="f-fecha"/></div>
+          <div class="fg"><label>Especie *</label>
+            <select id="f-esp"><option value="">— Seleccionar —</option>
+              <option>Platycerium andinum</option><option>Platycerium bifurcatum</option>
+              <option>Platycerium coronarium</option><option>Platycerium elephantotis</option>
+              <option>Platycerium grande</option><option>Platycerium holttumii</option>
+              <option>Platycerium ridleyi</option><option>Platycerium superbum</option>
+              <option>Platycerium veitchii</option><option>Platycerium wallichii</option>
+              <option value="__otro__">Otra especie…</option></select></div>
+          <div class="fg"><label>Variedad</label><input type="text" id="f-sub" placeholder="Caracol, Pink…"/></div>
+          <div class="fg"><label>Protocolo</label><select id="f-proto"><option value="STD">STD — Estándar (Jiffy)</option><option value="SUB">SUB — Sustrato alternativo</option></select></div>
+          <div class="fg"><label>Sustrato</label><select id="f-sus"><option value="">— Seleccionar —</option><option>Jiffy (turba prensada)</option><option>Turba rubia + Perlita</option><option>70% turba rubia, 30% perlita</option><option>Jiffy + Musgo Sphagnum entero</option><option>Mezcla personalizada</option></select></div>
+          <div class="fg"><label>Estado</label><select id="f-est"><option>Incubación</option><option>Gametos</option><option>Gametofitos</option><option>Trasplantadas</option><option>Listos para la venta</option><option>Descartado</option></select></div>
+          <div class="fg fc12"><label>Observación inicial</label><textarea id="f-nts" placeholder="Condiciones, alertas, variables…"></textarea></div>
+          <div class="fg fc12"><label>Foto inicial <span style="font-weight:400;color:var(--faint)">(opcional)</span></label>
+            <div class="uzone" id="f-zone" onclick="document.getElementById('f-img').click()"><input type="file" id="f-img" accept="image/*" onchange="prevImg(this,'f-thumb','f-prev','f-zone',0)"/><div class="ulbl">Toca para <strong>seleccionar imagen</strong></div></div>
+            <div id="f-prev" style="display:none;" class="ipwrap"><img id="f-thumb" class="ipthumb"/><button class="iprmv" onclick="clrImg('f-img','f-prev','f-zone',0)">✕</button></div></div>
+        </div>
+        <div id="verr" class="verr">Completa el Código y la Especie.</div>
+        <div class="fact"><button class="bsave" onclick="saveLote()">Guardar lote</button><button class="bcan" onclick="toggleForm()">Cancelar</button></div>
+      </div>
+    </div>
+    <div id="lotes-cont"></div>
+  </div>
+
+  <!-- PLANTAS -->
+  <div id="tab-plantas" style="display:none;">
+    <div class="sbar"><input type="text" placeholder="Buscar código, especie o cliente…" id="psrch" oninput="renderPlantas()"/></div>
+    <div id="plantas-cont"></div>
+  </div>
+
+  <!-- CLIENTES -->
+  <div id="tab-clientes" style="display:none;">
+    <div class="sbar"><input type="text" placeholder="Buscar por nombre o correo…" id="csrch" oninput="renderClientes()"/></div>
+    <div id="clientes-cont"></div>
+  </div>
+
+  <!-- STATS -->
+  <div id="tab-stats" style="display:none;">
+    <div class="cgrid" style="margin-bottom:1.25rem;">
+      <div class="ccrd"><div class="ctitle">Lotes activos por estado</div><div class="legend" id="leg-est"></div><div style="position:relative;height:200px;"><canvas id="ch-est"></canvas></div></div>
+      <div class="ccrd"><div class="ctitle">Protocolo STD vs SUB</div><div style="position:relative;height:200px;"><canvas id="ch-proto"></canvas></div></div>
+    </div>
+    <div class="cgrid">
+      <div class="ccrd"><div class="ctitle">Sustratos utilizados</div><div style="position:relative;" id="ch-sus-wrap"><canvas id="ch-sus"></canvas></div></div>
+      <div class="ccrd"><div class="ctitle">Plantas — estado de ventas</div><div style="position:relative;height:200px;"><canvas id="ch-ventas"></canvas></div></div>
+    </div>
+  </div>
+</div>
+
+<nav class="bnav">
+  <div class="bnav-inner">
+    <button class="bni on" id="bni-lotes" onclick="goTabMobile('lotes')">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="7" height="7" rx="2" fill="var(--forest)"/><rect x="11" y="2" width="7" height="7" rx="2" fill="var(--forest)"/><rect x="2" y="11" width="7" height="7" rx="2" fill="var(--forest)"/><rect x="11" y="11" width="7" height="7" rx="2" fill="var(--forest)" opacity=".25"/></svg>
+      <span class="bni-lbl">Lotes</span></button>
+    <button class="bni" id="bni-plantas" onclick="goTabMobile('plantas')">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2C7 2 5 4.5 5 7c0 3.5 3 5.5 5 9 2-3.5 5-5.5 5-9C15 4.5 13 2 10 2z" stroke="var(--faint)" stroke-width="1.3" fill="none"/></svg>
+      <span class="bni-lbl">Plantas</span></button>
+    <button class="bni" id="bni-clientes" onclick="goTabMobile('clientes')">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="3.5" stroke="var(--faint)" stroke-width="1.3" fill="none"/><path d="M3 17c0-3.3 3.1-6 7-6s7 2.7 7 6" stroke="var(--faint)" stroke-width="1.3" fill="none" stroke-linecap="round"/></svg>
+      <span class="bni-lbl">Clientes</span></button>
+    <button class="bni" id="bni-stats" onclick="goTabMobile('stats')">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><polyline points="2,15 6,9 10,11 14,5 18,9" stroke="var(--faint)" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="bni-lbl">Stats</span></button>
+  </div>
+</nav>
+
+<!-- MODAL LOTE -->
+<div id="lovl" class="ovl" style="display:none;" onclick="closeLOvl(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mhdr">
+      <div class="mhdr-top"><div><div class="mcod" id="m-cod"></div><div class="mesp" id="m-esp"></div></div><button class="mclose" onclick="closeLModal()">✕</button></div>
+      <div class="mchips" id="m-chips"></div>
+    </div>
+    <div class="mtabs"><button class="mtab on" onclick="goLTab('info',this)">Info</button><button class="mtab" onclick="goLTab('hist',this)">Historial</button><button class="mtab" onclick="goLTab('galeria',this)">Galería</button></div>
+    <div class="mbody"><div id="ltab-info"></div><div id="ltab-hist" style="display:none;"></div><div id="ltab-galeria" style="display:none;"></div></div>
+  </div>
+</div>
+
+<!-- MODAL PLANTA -->
+<div id="povl" class="ovl" style="display:none;" onclick="closePOvl(event)">
+  <div class="modal" onclick="event.stopPropagation()"><div id="passport-content"></div></div>
+</div>
+
+<!-- COUNT MODAL -->
+<div id="covl" class="covl" style="display:none;">
+  <div class="cmod"><div class="cmod-t" id="cmod-t"></div><div class="cmod-s" id="cmod-s"></div><input type="number" id="cmod-v" min="0" step="1" value="0"/>
+    <div class="fact" style="margin-top:1rem;"><button class="bsave" onclick="confirmCount()">Confirmar</button><button class="bcan" onclick="cancelCount()">Cancelar</button></div></div>
+</div>
+
+<div id="lb" class="lb" style="display:none;" onclick="closeLB()"><img id="lb-img"/></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const SUPA_URL='https://egxrfruhqzbasyerdm.supabase.co';
+const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVneHJmcnVocXpiYXN5ZHhlcmRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyMzI1MzYsImV4cCI6MjA4OTgwODUzNn0.kpdklxKrrdTnm3RNeetqX8s1K8ORyB3g7sIqeAOzl5A';
+const ADMIN_EMAIL='vmbarreto.pro@gmail.com';
+const sb=supabase.createClient(SUPA_URL,SUPA_KEY);
+
+const DR=[
+  {id:1,cod:'COR-2602-STD',esp:'Platycerium coronarium',sub:'',fecha:'2026-02-25',proto:'STD',sus:'Jiffy (turba prensada)',est:'Descartado',plantCount:null,availableCount:null,soldCount:0,hist:[{f:'2026-02-25',t:'Lote sembrado. Protocolo STD.',tipo:'inicio',img:null},{f:'2026-02-28',t:'Contaminación por hongo. Material desechado.',tipo:'desc',img:null}]},
+  {id:2,cod:'COR-2602-SUB',esp:'Platycerium coronarium',sub:'',fecha:'2026-02-25',proto:'SUB',sus:'70% turba rubia, 30% perlita',est:'Descartado',plantCount:null,availableCount:null,soldCount:0,hist:[{f:'2026-02-25',t:'Lote sembrado. Protocolo SUB.',tipo:'inicio',img:null},{f:'2026-02-28',t:'Contaminación por hongo. Material desechado.',tipo:'desc',img:null}]},
+  {id:3,cod:'RID-2603-STD',esp:'Platycerium ridleyi',sub:'',fecha:'2026-03-11',proto:'STD',sus:'Jiffy (turba prensada)',est:'Incubación',plantCount:null,availableCount:null,soldCount:0,hist:[{f:'2026-03-11',t:'Lote sembrado. Protocolo STD.',tipo:'inicio',img:null},{f:'2026-03-13',t:'Intervención: Sellado exterior con papel film.',tipo:'nota',img:null}]},
+  {id:4,cod:'AND-2603-STD',esp:'Platycerium andinum',sub:'',fecha:'2026-03-11',proto:'STD',sus:'Jiffy (turba prensada)',est:'Incubación',plantCount:null,availableCount:null,soldCount:0,hist:[{f:'2026-03-11',t:'Lote sembrado. Protocolo STD.',tipo:'inicio',img:null},{f:'2026-03-13',t:'Intervención: Sellado exterior con papel film.',tipo:'nota',img:null}]},
+  {id:5,cod:'WAL-2603-SUB',esp:'Platycerium wallichii',sub:'',fecha:'2026-03-11',proto:'SUB',sus:'Jiffy + Musgo Sphagnum entero',est:'Incubación',plantCount:null,availableCount:null,soldCount:0,hist:[{f:'2026-03-11',t:'Lote sembrado. Protocolo SUB.',tipo:'inicio',img:null},{f:'2026-03-13',t:'Intervención: Sellado exterior con papel film.',tipo:'nota',img:null}]},
+  {id:6,cod:'VEI-2603-SUB',esp:'Platycerium veitchii',sub:'',fecha:'2026-03-14',proto:'SUB',sus:'Turba rubia + Perlita',est:'Incubación',plantCount:null,availableCount:null,soldCount:0,hist:[{f:'2026-03-14',t:'Lote sembrado. Protocolo SUB. Coca hermética nueva.',tipo:'inicio',img:null}]},
+  {id:7,cod:'COR-2603-SUB',esp:'Platycerium coronarium',sub:'',fecha:'2026-03-14',proto:'SUB',sus:'Turba rubia + Perlita',est:'Incubación',plantCount:null,availableCount:null,soldCount:0,hist:[{f:'2026-03-14',t:'Segundo intento. Protocolo SUB. Coca hermética nueva.',tipo:'inicio',img:null}]},
+  {id:8,cod:'SUP-C-2603-SUB',esp:'Platycerium superbum',sub:'Caracol',fecha:'2026-03-14',proto:'SUB',sus:'Turba rubia + Perlita',est:'Incubación',plantCount:null,availableCount:null,soldCount:0,hist:[{f:'2026-03-14',t:"Variedad 'Caracol'. Protocolo SUB. Coca hermética nueva.",tipo:'inicio',img:null}]},
+];
+const EC={'Incubación':{col:'#B5621E'},'Gametos':{col:'#7F77DD'},'Gametofitos':{col:'#52B788'},'Trasplantadas':{col:'#378ADD'},'Listos para la venta':{col:'#2D6A4F'},'Descartado':{col:'#E24B4A'}};
+let lotes=[],plantas=[],clientes=[],activeLoteId=null,activePlantId=null,countCB=null,pendingDel=null,formOpen=false,sellOpen=false;
+let imgs={f:null,h:null,sh:null,ph:null};
+let chEst=null,chProto=null,chSus=null,chVentas=null;
+
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');localStorage.setItem('platiapp-theme',d?'light':'dark');updateIcon();}
+function updateIcon(){const d=document.documentElement.getAttribute('data-theme')==='dark';document.getElementById('icon-sun').style.display=d?'block':'none';document.getElementById('icon-moon').style.display=d?'none':'block';}
+const saved=localStorage.getItem('platiapp-theme')||'light';document.documentElement.setAttribute('data-theme',saved);updateIcon();
+
+async function init(){
+  const{data:{session}}=await sb.auth.getSession();
+  if(!session){window.location.href='login.html';return;}
+  if(session.user.email!==ADMIN_EMAIL){window.location.href='client.html';return;}
+  document.getElementById('f-fecha').valueAsDate=new Date();
+  await loadData();
+}
+
+async function loadData(){
+  const[r1,r2]=await Promise.all([
+    sb.from('store').select('value').eq('key','papp-lotes').single(),
+    sb.from('store').select('value').eq('key','papp-plantas').single()
+  ]);
+  lotes=r1.data?.value||DR;
+  plantas=r2.data?.value||[];
+  if(!r1.data?.value)await dbSet('papp-lotes',lotes);
+  if(!r2.data?.value)await dbSet('papp-plantas',plantas);
+  await loadClientes();
+  render();
+}
+
+async function loadClientes(){
+  try{
+    const{data}=await sb.from('profiles').select('*').order('created_at',{ascending:false});
+    clientes=(data||[]).filter(c=>c.email!==ADMIN_EMAIL);
+  }catch(e){clientes=[];}
+}
+
+async function dbSet(k,v){
+  await sb.from('store').upsert({key:k,value:v,updated_at:new Date().toISOString()},{onConflict:'key'});
+}
+async function save(){await Promise.all([dbSet('papp-lotes',lotes),dbSet('papp-plantas',plantas)]);}
+
+function prevImg(inp,tId,pId,zId,slot){if(!inp.files||!inp.files[0])return;const r=new FileReader();r.onload=e=>{imgs[['f','h','sh','ph'][slot]]=e.target.result;document.getElementById(tId).src=e.target.result;document.getElementById(pId).style.display='inline-block';if(zId)document.getElementById(zId).style.display='none';};r.readAsDataURL(inp.files[0]);}
+function clrImg(iId,pId,zId,slot){imgs[['f','h','sh','ph'][slot]]=null;document.getElementById(iId).value='';document.getElementById(pId).style.display='none';if(zId)document.getElementById(zId).style.display='';}
+
+function goTab(n,el){
+  ['lotes','plantas','clientes','stats'].forEach(t=>document.getElementById('tab-'+t).style.display=t===n?'':'none');
+  document.querySelectorAll('#main-tabs .tab').forEach(t=>t.classList.remove('on'));
+  if(el)el.classList.add('on');
+  if(n==='stats')renderCharts();
+  if(n==='plantas')renderPlantas();
+  if(n==='clientes')renderClientes();
+}
+function goTabMobile(n){
+  goTab(n,null);
+  document.querySelectorAll('.bni').forEach(b=>b.classList.remove('on'));
+  document.getElementById('bni-'+n).classList.add('on');
+}
+function goLTab(n,el){
+  ['info','hist','galeria'].forEach(t=>document.getElementById('ltab-'+t).style.display=t===n?'':'none');
+  document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('on'));el.classList.add('on');
+}
+
+function render(){renderMetrics();renderLotes();}
+
+function renderMetrics(){
+  const act=lotes.filter(l=>l.est!=='Descartado');
+  const disp=lotes.filter(l=>l.est==='Listos para la venta').reduce((s,l)=>s+(l.availableCount||0),0);
+  const desc=lotes.filter(l=>l.est==='Descartado').length;
+  document.getElementById('mets').innerHTML=`
+    <div class="met"><div class="met-accent" style="background:var(--forest);"></div><div class="met-v">${act.length}</div><div class="met-l">Lotes activos</div></div>
+    <div class="met"><div class="met-accent" style="background:var(--mint);"></div><div class="met-v">${disp}</div><div class="met-l">Para venta</div></div>
+    <div class="met"><div class="met-accent" style="background:var(--lavender);"></div><div class="met-v">${plantas.length}</div><div class="met-l">Plantas vendidas</div></div>
+    <div class="met"><div class="met-accent" style="background:var(--clay);"></div><div class="met-v">${clientes.length}</div><div class="met-l">Clientes</div></div>`;
+}
+
+function renderLotes(){
+  const q=(document.getElementById('srch')?.value||'').toLowerCase().trim();
+  const m=l=>!q||l.cod.toLowerCase().includes(q)||l.esp.toLowerCase().includes(q)||(l.sub||'').toLowerCase().includes(q);
+  const act=lotes.filter(l=>l.est!=='Descartado'&&m(l));
+  const des=lotes.filter(l=>l.est==='Descartado'&&m(l));
+  let h='<div class="slbl">Lotes activos</div>';
+  h+=act.length?tbl(act):'<div class="empty">No hay lotes activos.</div>';
+  if(des.length)h+='<div class="slbl" style="margin-top:1.75rem;">Historial — descartados</div>'+tbl(des);
+  document.getElementById('lotes-cont').innerHTML=h;
+}
+
+function chipHtml(est){const cfg=EC[est]||{col:'#888'};return`<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 7px 2px 5px;border-radius:4px;background:var(--bg2);border:0.5px solid var(--bg3);font-size:10px;font-family:var(--font-ui);color:var(--ink);"><span style="width:6px;height:6px;border-radius:50%;background:${cfg.col};flex-shrink:0;display:inline-block;"></span>${est}</span>`;}
+
+function tbl(fil){
+  const rows=fil.map(l=>{
+    const dias=diasD(l.fecha);const hasImg=l.hist?.some(h=>h.img);const alerta=dias!==null&&dias>7&&l.est!=='Descartado';const vendidas=plantas.filter(p=>p.loteId===l.id).length;
+    if(pendingDel===l.id)return`<tr><td colspan="9"><div class="crmv"><span style="font-size:12px;color:var(--mist);">¿Eliminar <strong>${l.cod}</strong>?</span><button class="yes" onclick="confirmDel(${l.id})">Sí</button><button onclick="cancelDel()">No</button></div></td></tr>`;
+    return`<tr><td><span class="cod-link" onclick="openLoteModal(${l.id})">${l.cod}</span>${alerta?`<span class="alerta-dot" title="${dias}d sin actualización"></span>`:''}</td><td><span class="esp-cell">${l.esp.replace('Platycerium ','P. ')}</span>${l.sub?`<br><span class="sub-cell">'${l.sub}'</span>`:''}</td><td style="white-space:nowrap;">${fmtD(l.fecha)}<br><span class="dias-cell">${dias!==null?dias+'d':''}</span></td><td style="font-size:11px;color:var(--mist);max-width:100px;">${l.sus||'—'}</td><td>${chipHtml(l.est)}</td><td><span class="chip-code">${l.proto}</span></td><td style="font-size:11px;text-align:center;">${(l.est==='Trasplantadas'||l.est==='Listos para la venta')?(l.availableCount||0)+'/'+(l.plantCount||'—'):'—'}</td><td style="font-size:11px;">${hasImg?'📷':''} ${vendidas>0?`<span style="font-size:10px;color:var(--forest-mid);">${vendidas}🌿</span>`:''}</td><td><button class="dbtn" onclick="askDel(${l.id})">✕</button></td></tr>`;
+  }).join('');
+  return`<div class="tbl-wrap"><table><thead><tr><th>Código</th><th>Especie</th><th>Siembra</th><th>Sustrato</th><th>Estado</th><th>Proto.</th><th>Disp/Total</th><th></th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function askDel(id){pendingDel=id;renderLotes();}
+function cancelDel(){pendingDel=null;renderLotes();}
+async function confirmDel(id){lotes=lotes.filter(l=>l.id!==id);pendingDel=null;await save();render();}
+
+function toggleForm(){formOpen=!formOpen;document.getElementById('fwrap').style.display=formOpen?'':'none';document.getElementById('btn-add').textContent=formOpen?'× Cerrar':'+ Nuevo lote';document.getElementById('verr').style.display='none';}
+
+async function saveLote(){
+  const cod=document.getElementById('f-cod').value.trim();let esp=document.getElementById('f-esp').value.trim();if(esp==='__otro__')esp='';
+  if(!cod||!esp){document.getElementById('verr').style.display='block';return;}
+  document.getElementById('verr').style.display='none';
+  const nts=document.getElementById('f-nts').value.trim(),fecha=document.getElementById('f-fecha').value||hoy();
+  lotes.push({id:Date.now(),cod,esp,sub:document.getElementById('f-sub').value.trim(),fecha,proto:document.getElementById('f-proto').value,sus:document.getElementById('f-sus').value,est:document.getElementById('f-est').value,plantCount:null,availableCount:null,soldCount:0,hist:[{f:fecha,t:'Lote sembrado.'+(nts?' '+nts:''),tipo:'inicio',img:imgs.f||null}]});
+  await save();toggleForm();imgs.f=null;
+  ['f-sub','f-nts'].forEach(id=>document.getElementById(id).value='');['f-esp','f-sus'].forEach(id=>document.getElementById(id).value='');
+  clrImg('f-img','f-prev','f-zone',0);document.getElementById('f-fecha').valueAsDate=new Date();render();
+}
+
+function renderPlantas(){
+  const q=(document.getElementById('psrch')?.value||'').toLowerCase().trim();
+  const fil=plantas.filter(p=>!q||p.cod.toLowerCase().includes(q)||p.esp.toLowerCase().includes(q)||(p.cliente||'').toLowerCase().includes(q)||(p.assigned_user_email||'').toLowerCase().includes(q));
+  if(!fil.length){document.getElementById('plantas-cont').innerHTML='<div class="empty">No hay plantas registradas aún.</div>';return;}
+  const rows=fil.map(p=>{
+    const cli=clientes.find(c=>c.id===p.assigned_user_id);
+    return`<div style="display:flex;align-items:center;gap:12px;padding:.875rem 1rem;border-bottom:0.5px solid var(--bg3);background:var(--card);">
+      <button style="font-family:var(--font-code);font-size:11px;font-weight:500;color:var(--forest-mid);background:#E8F5EE;padding:5px 10px;border-radius:6px;cursor:pointer;border:0.5px solid #C3E6D5;flex-shrink:0;white-space:nowrap;" onclick="openPlantModal(${p.id})">${p.cod}</button>
+      <div style="flex:1;min-width:0;"><div style="font-family:var(--font-brand);font-style:italic;font-size:13px;color:var(--ink);">${p.esp.replace('Platycerium ','P. ')}${p.sub?` '${p.sub}'`:''}</div><div style="font-size:11px;color:var(--mist);margin-top:1px;">Lote: ${p.loteCod} · ${fmtD(p.fechaRegistro)}</div></div>
+      <div style="font-size:11px;text-align:right;">${cli?`<div style="color:var(--forest-mid);font-weight:500;">${cli.name||cli.email}</div><div style="color:var(--mist);">asignada</div>`:`<div style="color:var(--faint);">sin asignar</div>`}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('plantas-cont').innerHTML=`<div class="slbl">Plantas registradas (${fil.length})</div><div class="tbl-wrap" style="padding:0;">${rows}</div>`;
+}
+
+function renderClientes(){
+  const q=(document.getElementById('csrch')?.value||'').toLowerCase().trim();
+  const fil=clientes.filter(c=>!q||(c.name||'').toLowerCase().includes(q)||c.email.toLowerCase().includes(q));
+  if(!fil.length){
+    document.getElementById('clientes-cont').innerHTML=`<div class="empty">No hay clientes registrados aún.<br><small style="font-size:12px;">Los clientes aparecen aquí cuando crean una cuenta en PlatiApp.</small></div>`;
+    return;
+  }
+  const rows=fil.map(c=>{
+    const plantasCliente=plantas.filter(p=>p.assigned_user_id===c.id);
+    const initials=(c.name||c.email).substring(0,2).toUpperCase();
+    return`<div class="client-row">
+      <div class="client-avatar">${initials}</div>
+      <div class="client-info">
+        <div class="client-name">${c.name||'Sin nombre'}</div>
+        <div class="client-email">${c.email}</div>
+      </div>
+      <div class="client-plants">${plantasCliente.length} planta${plantasCliente.length!==1?'s':''}</div>
+      <button class="assign-btn" onclick="showAssignModal('${c.id}','${c.email}','${(c.name||c.email).replace(/'/g,'')}')" title="Asignar planta a este cliente">+ Asignar planta</button>
+    </div>`;
+  }).join('');
+  document.getElementById('clientes-cont').innerHTML=`<div class="slbl">Clientes registrados (${fil.length})</div><div class="tbl-wrap" style="padding:0;">${rows}</div>`;
+}
+
+function showAssignModal(userId,userEmail,userName){
+  const disponibles=plantas.filter(p=>!p.assigned_user_id);
+  if(!disponibles.length){alert('No hay plantas sin asignar. Registra una venta primero desde un lote "Listos para la venta".');return;}
+  const opts=disponibles.map(p=>`<option value="${p.id}">${p.cod} — ${p.esp.replace('Platycerium ','P. ')}</option>`).join('');
+  const modal=document.createElement('div');
+  modal.className='ovl';modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:250;padding:1rem;';
+  modal.innerHTML=`<div class="modal" style="max-width:420px;" onclick="event.stopPropagation()">
+    <div class="mhdr" style="border-radius:var(--rxl) var(--rxl) 0 0;">
+      <div class="mhdr-top"><div><div class="mcod">Asignar planta</div><div class="mesp">${userName}</div></div><button class="mclose" onclick="this.closest('.ovl').remove()">✕</button></div>
+    </div>
+    <div class="mbody" style="border-radius:0 0 var(--rxl) var(--rxl);">
+      <div class="fg" style="margin-bottom:1rem;"><label>Selecciona la planta</label>
+        <select id="assign-plant-sel" style="font-family:var(--font-ui);font-size:13px;padding:8px 10px;border:0.5px solid var(--bg3);border-radius:var(--r);background:var(--bg);color:var(--ink);outline:none;">${opts}</select></div>
+      <div class="fact">
+        <button class="bsave" onclick="doAssign('${userId}','${userEmail}')">Asignar</button>
+        <button class="bcan" onclick="this.closest('.ovl').remove()">Cancelar</button>
+      </div>
+    </div>
+  </div>`;
+  document.body.appendChild(modal);
+  modal.onclick=e=>{if(e.target===modal)modal.remove();};
+}
+
+async function doAssign(userId,userEmail){
+  const sel=document.getElementById('assign-plant-sel');if(!sel)return;
+  const plantId=parseInt(sel.value);
+  const p=plantas.find(x=>x.id===plantId);if(!p)return;
+  p.assigned_user_id=userId;p.assigned_user_email=userEmail;
+  p.hist.push({f:hoy(),t:`Planta asignada a cliente: ${userEmail}.`,tipo:'nota',img:null});
+  await save();
+  document.querySelector('.ovl[style*="z-index:250"]')?.remove();
+  renderPlantas();renderClientes();
+}
+
+function openLoteModal(id){
+  activeLoteId=id;sellOpen=false;imgs.h=null;imgs.sh=null;
+  const l=lotes.find(x=>x.id===id);if(!l)return;
+  document.getElementById('m-cod').textContent=l.cod;
+  document.getElementById('m-esp').textContent=l.esp+(l.sub?` '${l.sub}'`:'');
+  const dias=diasD(l.fecha);const cfg=EC[l.est]||{col:'#888'};
+  document.getElementById('m-chips').innerHTML=`<div class="mchip"><div class="mchip-dot" style="background:${cfg.col};"></div><span class="mchip-txt">${l.est}</span></div><span class="mchip-code">${l.proto}</span>${dias!==null?`<span class="mchip-days">${dias} días</span>`:''}`;
+  document.getElementById('lovl').style.display='flex';
+  document.querySelectorAll('.mtab').forEach((t,i)=>t.classList.toggle('on',i===0));
+  ['info','hist','galeria'].forEach((t,i)=>document.getElementById('ltab-'+t).style.display=i===0?'':'none');
+  renderLInfo(l);renderLHist(l);renderLGallery(l);
+}
+function closeLOvl(e){if(e.target.id==='lovl')closeLModal();}
+function closeLModal(){document.getElementById('lovl').style.display='none';activeLoteId=null;}
+
+function renderLInfo(l){
+  const dias=diasD(l.fecha);const vendidas=plantas.filter(p=>p.loteId===l.id).length;
+  let ch='';
+  if(l.est==='Trasplantadas'||l.est==='Listos para la venta'){
+    const avail=l.availableCount??0,total=l.plantCount??0,dead=total-avail-vendidas;
+    let acts='';
+    if(l.est==='Listos para la venta'){acts=`<div class="cacts"><button class="bbaja" onclick="registrarBaja(${l.id})">Registrar baja</button><button class="bven" onclick="toggleSellForm(${l.id})">Registrar venta</button></div>`;}
+    ch=`<div class="csec"><div class="csec-t">Plantas del lote</div><div class="cnums"><div class="cbox"><div class="cbox-v">${total}</div><div class="cbox-l">Iniciales</div></div><div class="cbox"><div class="cbox-v" style="color:var(--forest);">${avail}</div><div class="cbox-l">Disponibles</div></div><div class="cbox"><div class="cbox-v" style="color:var(--lavender);">${vendidas}</div><div class="cbox-l">Vendidas</div></div>${dead>0?`<div class="cbox"><div class="cbox-v" style="color:var(--clay);">${dead}</div><div class="cbox-l">Bajas</div></div>`:''}</div>${acts}<div id="sell-wrap" style="display:none;"><div class="sform"><div class="sform-t">Nueva venta</div>
+    <div class="fg fc12" style="margin-bottom:.5rem;"><label>Cliente (opcional)</label>
+      <select id="sell-client-sel" style="font-family:var(--font-ui);font-size:13px;padding:8px 10px;border:0.5px solid var(--bg3);border-radius:var(--r);background:var(--bg);color:var(--ink);outline:none;width:100%;">
+        <option value="">— Sin asignar —</option>
+        ${clientes.map(c=>`<option value="${c.id}|${c.email}|${(c.name||c.email).replace(/"/g,'')}">${c.name||c.email} (${c.email})</option>`).join('')}
+      </select></div>
+    <div class="fg fc12" style="margin-bottom:.5rem;"><label>Notas</label><textarea id="sell-nts" placeholder="Detalles, condiciones…"></textarea></div>
+    <div class="fg fc12"><label>Foto <span style="font-weight:400;color:var(--faint)">(opcional)</span></label><div class="uzone" id="sh-zone" onclick="document.getElementById('sh-img').click()"><input type="file" id="sh-img" accept="image/*" onchange="prevImg(this,'sh-thumb','sh-prev','sh-zone',2)"/><div class="ulbl">Seleccionar <strong>foto</strong></div></div><div id="sh-prev" style="display:none;" class="ipwrap"><img id="sh-thumb" class="ipthumb"/><button class="iprmv" onclick="clrImg('sh-img','sh-prev','sh-zone',2)">✕</button></div></div>
+    <div class="fact"><button class="bsave" onclick="registrarVenta(${l.id})">Registrar venta</button><button class="bcan" onclick="toggleSellForm(${l.id})">Cancelar</button></div></div></div></div>`;
+  }
+  document.getElementById('ltab-info').innerHTML=`<div class="igrid"><div class="irow"><div class="ilbl">Fecha de siembra</div><div class="ival">${fmtD(l.fecha)}</div></div><div class="irow"><div class="ilbl">Días en cultivo</div><div class="ival" style="color:var(--forest);font-weight:500;">${dias!==null?dias+' días':'—'}</div></div><div class="irow" style="grid-column:1/-1;"><div class="ilbl">Sustrato</div><div class="ival">${l.sus||'—'}</div></div><div class="irow" style="grid-column:1/-1;"><div class="ilbl">Cambiar estado</div><div class="ival" style="margin-top:6px;"><select id="m-est-sel" onchange="cambiarEstado(${l.id})" style="font-size:12px;font-family:var(--font-ui);padding:5px 8px;border-radius:var(--r);border:0.5px solid var(--bg3);background:var(--bg);color:var(--ink);outline:none;">${['Incubación','Gametos','Gametofitos','Trasplantadas','Listos para la venta','Descartado'].map(e=>`<option${e===l.est?' selected':''}>${e}</option>`).join('')}</select></div></div></div>${ch}`;
+}
+
+function renderLHist(l){
+  const items=(l.hist||[]).slice().reverse().map(h=>{const col={inicio:'var(--forest-mid)',nota:'var(--clay)',desc:'#E24B4A',estado:'var(--blue)',venta:'var(--lavender)'}[h.tipo]||'var(--clay)';return`<div class="hitem"><div class="hline"><div class="hdot" style="background:${col};"></div><div class="hconn"></div></div><div class="hbody"><div class="hfecha">${fmtD(h.f)}</div><div class="htxt">${h.t}</div>${h.img?`<img src="${h.img}" class="himg" onclick="openLB('${h.img}')"/>`:''}  </div></div>`;}).join('');
+  document.getElementById('ltab-hist').innerHTML=`<div class="htitle">Historial completo</div><div class="hlist">${items||'<div class="empty" style="padding:1.5rem 0;">Sin entradas.</div>'}</div><div class="neblock"><div class="netitle">Nueva entrada</div><div class="nerow"><textarea id="h-txt" placeholder="Observación, intervención, avance…"></textarea><div class="nebtns"><button class="breg" onclick="addLHist()">Registrar</button><button class="bfoto" onclick="document.getElementById('h-img').click()">Foto</button></div></div><input type="file" id="h-img" accept="image/*" style="display:none;" onchange="prevImg(this,'h-thumb','h-prev',null,1)"/><div id="h-prev" class="nprev" style="display:none;"><img id="h-thumb"/><div class="nprevrow"><span></span><button onclick="clrImg('h-img','h-prev',null,1)">Quitar</button></div></div></div>`;
+}
+function renderLGallery(l){const photos=(l.hist||[]).filter(h=>h.img).map(h=>`<div><img src="${h.img}" class="gimg" onclick="openLB('${h.img}')"/><div class="gcap">${fmtD(h.f)}</div></div>`).join('');document.getElementById('ltab-galeria').innerHTML=`<div class="ggrid">${photos||'<div style="grid-column:1/-1;" class="empty" style="padding:1.5rem 0;">Sin fotos todavía.</div>'}</div>`;}
+
+async function cambiarEstado(loteId){
+  const l=lotes.find(x=>x.id===loteId);if(!l)return;const nuevo=document.getElementById('m-est-sel').value;if(nuevo===l.est)return;
+  if(nuevo==='Trasplantadas'){showCount('¿Cuántas plantas iniciales?',`Plantas del lote ${l.cod}.`,l.plantCount||0,async n=>{const ant=l.est;l.est='Trasplantadas';l.plantCount=n;l.availableCount=n;l.hist.push({f:hoy(),t:`Estado: "${ant}" → "Trasplantadas". ${n} plantas iniciales.`,tipo:'estado',img:null});await save();openLoteModal(loteId);render();});}
+  else if(nuevo==='Listos para la venta'){showCount('¿Cuántas disponibles?','Confirma las plantas disponibles.',l.availableCount??l.plantCount??0,async n=>{const ant=l.est;l.est='Listos para la venta';l.availableCount=n;l.hist.push({f:hoy(),t:`Estado: "${ant}" → "Listos para la venta". ${n} disponibles.`,tipo:'estado',img:null});await save();openLoteModal(loteId);render();});}
+  else{const ant=l.est;l.est=nuevo;l.hist.push({f:hoy(),t:`Estado: "${ant}" → "${nuevo}".`,tipo:'estado',img:null});await save();openLoteModal(loteId);render();}
+}
+
+function showCount(t,s,def,cb){document.getElementById('cmod-t').textContent=t;document.getElementById('cmod-s').textContent=s;document.getElementById('cmod-v').value=def;countCB=cb;document.getElementById('covl').style.display='flex';}
+function confirmCount(){const v=Math.max(0,parseInt(document.getElementById('cmod-v').value)||0);document.getElementById('covl').style.display='none';if(countCB)countCB(v);countCB=null;}
+function cancelCount(){document.getElementById('covl').style.display='none';countCB=null;}
+
+async function registrarBaja(loteId){const l=lotes.find(x=>x.id===loteId);if(!l||l.availableCount<=0)return;l.availableCount=Math.max(0,(l.availableCount||0)-1);l.hist.push({f:hoy(),t:`Baja registrada. Disponibles: ${l.availableCount}.`,tipo:'nota',img:null});await save();openLoteModal(loteId);render();}
+function toggleSellForm(id){sellOpen=!sellOpen;const w=document.getElementById('sell-wrap');if(w)w.style.display=sellOpen?'':'none';}
+
+async function registrarVenta(loteId){
+  const l=lotes.find(x=>x.id===loteId);if(!l)return;
+  if((l.availableCount||0)<=0){alert('No hay plantas disponibles.');return;}
+  const clientSel=document.getElementById('sell-client-sel')?.value||'';
+  const[clientId,clientEmail,clientName]=clientSel?clientSel.split('|'):['','',''];
+  const nts=document.getElementById('sell-nts').value.trim();
+  const seq=(plantas.filter(p=>p.loteId===loteId).length+1).toString().padStart(2,'0');
+  const cod=`${l.cod}-P${seq}`;
+  plantas.push({id:Date.now(),cod,loteId:l.id,loteCod:l.cod,esp:l.esp,sub:l.sub,fechaRegistro:hoy(),cliente:clientName||null,assigned_user_id:clientId||null,assigned_user_email:clientEmail||null,hist:[{f:hoy(),t:`Planta registrada.${clientName?' Asignada a '+clientName+'.':''} ${nts}`.trim(),tipo:'inicio',img:imgs.sh||null}]});
+  l.availableCount=Math.max(0,(l.availableCount||0)-1);l.soldCount=(l.soldCount||0)+1;
+  l.hist.push({f:hoy(),t:`Código ${cod} generado${clientName?' para '+clientName:''}. Disponibles: ${l.availableCount}.`,tipo:'venta',img:null});
+  await save();imgs.sh=null;sellOpen=false;
+  ['sell-nts'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  openLoteModal(loteId);render();
+}
+
+async function addLHist(){
+  const txt=document.getElementById('h-txt')?.value.trim();if(!activeLoteId||(!txt&&!imgs.h))return;
+  const l=lotes.find(x=>x.id===activeLoteId);if(!l)return;
+  l.hist.push({f:hoy(),t:txt||'(sin texto)',tipo:'nota',img:imgs.h||null});
+  await save();imgs.h=null;document.getElementById('h-txt').value='';clrImg('h-img','h-prev',null,1);
+  renderLHist(l);renderLGallery(l);renderLotes();
+}
+
+function openPlantModal(id){activePlantId=id;const p=plantas.find(x=>x.id===id);if(!p)return;renderPassport(p);document.getElementById('povl').style.display='flex';}
+function closePOvl(e){if(e.target.id==='povl')closePModal();}
+function closePModal(){document.getElementById('povl').style.display='none';activePlantId=null;}
+
+function renderPassport(p){
+  const lote=lotes.find(l=>l.id===p.loteId);
+  const all=[...(lote?.hist||[]).map(h=>({...h,_s:'lote'})),...(p.hist||[]).map(h=>({...h,_s:'planta'}))].sort((a,b)=>a.f.localeCompare(b.f));
+  let tl='';let lastS=null;
+  all.forEach(h=>{if(h._s!==lastS){tl+=`<div class="tl-sep">${h._s==='lote'?'Origen del lote':'Historia de la planta'}</div>`;lastS=h._s;}const col={inicio:'var(--forest-mid)',nota:'var(--clay)',desc:'#E24B4A',estado:'var(--blue)',venta:'var(--lavender)'}[h.tipo]||'var(--clay)';tl+=`<div class="hitem"><div class="hline"><div class="hdot" style="background:${col};"></div><div class="hconn"></div></div><div class="hbody"><div class="hfecha">${fmtD(h.f)}</div><div class="htxt">${h.t}</div>${h.img?`<img src="${h.img}" class="himg" onclick="openLB('${h.img}')"/>`:''}  </div></div>`;});
+  document.getElementById('passport-content').innerHTML=`
+    <div class="mhdr"><div style="display:flex;justify-content:flex-end;margin-bottom:.5rem;"><button class="mclose" onclick="closePModal()">✕</button></div>
+      <div style="font-family:var(--font-code);font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:.5rem;">PlatiApp · Trazabilidad</div>
+      <div style="font-family:var(--font-code);font-size:1.375rem;font-weight:500;color:var(--mint-bright);letter-spacing:.5px;">${p.cod}</div>
+      <div style="font-family:var(--font-brand);font-style:italic;font-size:18px;color:#fff;margin-top:3px;">${p.esp}${p.sub?` '${p.sub}'`:''}</div>
+      ${p.cliente?`<div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;">Asignada a: ${p.cliente}</div>`:''}
+      <div style="display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap;">
+        <button style="background:var(--mint-bright);color:var(--forest);border:none;padding:7px 14px;border-radius:var(--r);font-size:12px;cursor:pointer;font-weight:500;font-family:var(--font-ui);" onclick="downloadPassport(${p.id})">Descargar pasaporte</button>
+        <button style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);border:none;padding:7px 14px;border-radius:var(--r);font-size:12px;cursor:pointer;font-family:var(--font-ui);" onclick="copyPassport(${p.id})">Copiar resumen</button>
+        <span id="cp-ok" style="font-size:11px;color:var(--mint-bright);margin-left:4px;"></span>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="htitle">Historia completa</div>
+      <div class="hlist">${tl}</div>
+      <div class="neblock" style="margin-top:1rem;"><div class="netitle">Añadir entrada</div><div class="nerow"><textarea id="ph-txt" placeholder="Observación, nota de progreso…"></textarea><div class="nebtns"><button class="breg" onclick="addPlantHist()">Guardar</button><button class="bfoto" onclick="document.getElementById('ph-img').click()">Foto</button></div></div><input type="file" id="ph-img" accept="image/*" style="display:none;" onchange="prevImg(this,'ph-thumb','ph-prev',null,3)"/><div id="ph-prev" class="nprev" style="display:none;"><img id="ph-thumb"/><div class="nprevrow"><span></span><button onclick="clrImg('ph-img','ph-prev',null,3)">Quitar</button></div></div></div>
+    </div>`;
+}
+
+async function addPlantHist(){
+  const txt=document.getElementById('ph-txt')?.value.trim();if(!activePlantId||(!txt&&!imgs.ph))return;
+  const p=plantas.find(x=>x.id===activePlantId);if(!p)return;
+  p.hist.push({f:hoy(),t:txt||'(sin texto)',tipo:'nota',img:imgs.ph||null});
+  await save();imgs.ph=null;document.getElementById('ph-txt').value='';clrImg('ph-img','ph-prev',null,3);
+  renderPassport(p);renderPlantas();renderMetrics();
+}
+
+function downloadPassport(plantId){
+  const p=plantas.find(x=>x.id===plantId);if(!p)return;
+  const lote=lotes.find(l=>l.id===p.loteId);
+  const all=[...(lote?.hist||[]).map(h=>({...h,_s:'lote'})),...(p.hist||[]).map(h=>({...h,_s:'planta'}))].sort((a,b)=>a.f.localeCompare(b.f));
+  let rows='';let lastS=null;
+  all.forEach(h=>{if(h._s!==lastS){rows+=`<div class="sec">${h._s==='lote'?'Origen del lote — Platilab':'Historia de la planta'}</div>`;lastS=h._s;}const col={inicio:'#2D6A4F',nota:'#B5621E',desc:'#E24B4A',estado:'#378ADD',venta:'#7F77DD'}[h.tipo]||'#B5621E';rows+=`<div class="tli"><div class="dot" style="background:${col}"></div><div><div class="fecha">${fmtD(h.f)}</div><div class="txt">${h.t}</div>${h.img?`<img src="${h.img}" style="margin-top:8px;max-width:100%;border-radius:8px;"/>`:''}</div></div>`;});
+  const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pasaporte ${p.cod}</title><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Geist+Mono:wght@400;500&family=Outfit:wght@400;500&display=swap" rel="stylesheet"/><style>*{box-sizing:border-box;}body{font-family:'Outfit',sans-serif;max-width:600px;margin:0 auto;padding:2rem 1.5rem;color:#1C1917;background:#FAF7F2;}.app{font-family:'Geist Mono',monospace;font-size:10px;color:#9B9387;text-transform:uppercase;letter-spacing:1.5px;text-align:center;margin-bottom:.75rem;}.app em{color:#52B788;font-style:normal;}.code{font-family:'Geist Mono',monospace;font-size:2rem;font-weight:500;color:#2D6A4F;text-align:center;letter-spacing:.5px;}.esp{font-family:'Marcellus',serif;font-style:italic;font-size:1.25rem;text-align:center;color:#1C1917;margin-top:4px;}.cli{font-size:12px;color:#9B9387;text-align:center;margin-top:4px;}.divider{border:none;border-top:1.5px solid #1B4332;margin:1.5rem 0;}.sec{font-family:'Geist Mono',monospace;font-size:9px;color:#C4B9A8;text-transform:uppercase;letter-spacing:.5px;margin:1rem 0 .5rem;background:#EDE8DF;padding:3px 8px;border-radius:3px;display:inline-block;}.tli{display:flex;gap:12px;padding:.875rem 0;border-bottom:1px solid #E2DBD0;}.tli:last-child{border-bottom:none;}.dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0;}.fecha{font-family:'Geist Mono',monospace;font-size:10px;color:#C4B9A8;margin-bottom:3px;}.txt{font-size:13px;line-height:1.6;color:#1C1917;}.footer{margin-top:2rem;border-top:1px solid #E2DBD0;padding-top:1rem;text-align:center;font-family:'Geist Mono',monospace;font-size:9px;color:#C4B9A8;}.footer em{color:#52B788;font-style:normal;}</style></head><body><div class="app">Plati<em>App</em> · Certificado de trazabilidad</div><div class="code">${p.cod}</div><div class="esp">${p.esp}${p.sub?` '${p.sub}'`:''}</div>${p.cliente?`<div class="cli">Asignada a: ${p.cliente}</div>`:''}<hr class="divider"/>${rows}<div class="footer">Generado por Plati<em>App</em> · Platilab, Palmira, Colombia · ${fmtD(hoy())}</div></body></html>`;
+  const blob=new Blob([html],{type:'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`${p.cod}-pasaporte.html`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function copyPassport(plantId){
+  const p=plantas.find(x=>x.id===plantId);if(!p)return;
+  const lote=lotes.find(l=>l.id===p.loteId);
+  let txt=`PASAPORTE PLATIAPP\n${'═'.repeat(32)}\nCódigo: ${p.cod}\nEspecie: ${p.esp}${p.sub?' ('+p.sub+')':''}\n${p.cliente?'Cliente: '+p.cliente+'\n':''}Lote origen: ${p.loteCod}\n\nHISTORIA\n${'─'.repeat(32)}\n`;
+  (lote?.hist||[]).forEach(h=>txt+=`[Lote]   ${fmtD(h.f)} — ${h.t}\n`);(p.hist||[]).forEach(h=>txt+=`[Planta] ${fmtD(h.f)} — ${h.t}\n`);
+  navigator.clipboard.writeText(txt).then(()=>{const el=document.getElementById('cp-ok');if(el){el.textContent='¡Copiado!';setTimeout(()=>el.textContent='',2500);}});
+}
+
+function renderCharts(){
+  const act=lotes.filter(l=>l.est!=='Descartado');const ec={},pc={STD:0,SUB:0},sc={};
+  act.forEach(l=>{ec[l.est]=(ec[l.est]||0)+1;pc[l.proto]=(pc[l.proto]||0)+1;if(l.sus)sc[l.sus]=(sc[l.sus]||0)+1;});
+  const eL=Object.keys(ec),eD=Object.values(ec),eC=eL.map(l=>(EC[l]||{col:'#888'}).col);
+  document.getElementById('leg-est').innerHTML=eL.map((l,i)=>`<span class="legitem"><span class="legdot" style="background:${eC[i]}"></span>${l} (${eD[i]})</span>`).join('');
+  if(chEst)chEst.destroy();
+  chEst=new Chart(document.getElementById('ch-est'),{type:'doughnut',data:{labels:eL,datasets:[{data:eD,backgroundColor:eC,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'62%'}});
+  if(chProto)chProto.destroy();
+  chProto=new Chart(document.getElementById('ch-proto'),{type:'doughnut',data:{labels:['STD','SUB'],datasets:[{data:[pc.STD,pc.SUB],backgroundColor:['#378ADD','#7F77DD'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:10}}}}});
+  const sL=Object.keys(sc),sD=Object.values(sc);
+  document.getElementById('ch-sus-wrap').style.height=Math.max(140,sL.length*52+60)+'px';
+  if(chSus)chSus.destroy();
+  chSus=new Chart(document.getElementById('ch-sus'),{type:'bar',data:{labels:sL,datasets:[{data:sD,backgroundColor:'#1B4332',borderRadius:4,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{stepSize:1},grid:{display:false}},y:{ticks:{font:{size:11}},grid:{display:false}}}}});
+  const asig=plantas.filter(p=>p.assigned_user_id).length;const noAsig=plantas.length-asig;
+  if(chVentas)chVentas.destroy();
+  if(document.getElementById('ch-ventas'))chVentas=new Chart(document.getElementById('ch-ventas'),{type:'doughnut',data:{labels:['Asignadas a cliente','Sin asignar'],datasets:[{data:[asig,noAsig],backgroundColor:['#52B788','#E2DBD0'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:10}}}}});
+}
+
+async function doLogout(){await sb.auth.signOut();window.location.href='login.html';}
+function openLB(src){document.getElementById('lb-img').src=src;document.getElementById('lb').style.display='flex';}
+function closeLB(){document.getElementById('lb').style.display='none';}
+function diasD(f){if(!f)return null;return Math.floor((Date.now()-new Date(f))/864e5);}
+function hoy(){return new Date().toISOString().slice(0,10);}
+function fmtD(s){if(!s)return'—';const[y,m,d]=s.split('-');return`${d} ${['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'][+m]} ${y}`;}
+init();
+</script>
+</body>
+</html>

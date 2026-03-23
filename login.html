@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Ingresar · PlatiApp</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Geist+Mono:wght@400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#FAF7F2;--bg2:#F0EBE2;--bg3:#E2DBD0;
+  --ink:#1C1917;--mist:#9B9387;--faint:#C4B9A8;
+  --forest:#1B4332;--forest-mid:#2D6A4F;
+  --mint:#52B788;--card:#fff;
+  --err:#A32D2D;--err-bg:#FCEBEB;
+  --t:.3s ease;
+  --font-brand:'Marcellus',serif;
+  --font-ui:'Outfit',sans-serif;
+  --font-code:'Geist Mono',monospace;
+  --r:10px;
+}
+[data-theme="dark"]{
+  --bg:#0F0E0C;--bg2:#181611;--bg3:#252218;
+  --ink:#F0EAE0;--mist:#8A8070;--faint:#3A3730;
+  --forest:#52B788;--forest-mid:#74C69D;
+  --mint:#74C69D;--card:#1E1C18;
+  --err:#F09595;--err-bg:#3D1A1A;
+}
+body{font-family:var(--font-ui);background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;transition:background var(--t),color var(--t);}
+.top-bar{padding:1.25rem 1.5rem;display:flex;justify-content:space-between;align-items:center;}
+.back-link{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mist);text-decoration:none;transition:color var(--t);}
+.back-link:hover{color:var(--ink);}
+.theme-btn{background:none;border:0.5px solid var(--bg3);border-radius:8px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--mist);transition:all var(--t);}
+.theme-btn:hover{border-color:var(--forest);color:var(--forest);}
+.main{flex:1;display:flex;align-items:center;justify-content:center;padding:1.5rem;}
+.card{background:var(--card);border:0.5px solid var(--bg3);border-radius:20px;padding:2.5rem 2rem;width:100%;max-width:400px;transition:background var(--t),border-color var(--t);}
+.logo-wrap{text-align:center;margin-bottom:2rem;}
+.logo-icon{width:52px;height:52px;border-radius:15px;background:var(--forest);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;transition:background var(--t);}
+.brand{font-family:var(--font-brand);font-size:24px;color:var(--forest);letter-spacing:.3px;transition:color var(--t);}
+.brand em{color:var(--mint);font-style:italic;}
+.brand-sub{font-size:12px;color:var(--mist);margin-top:2px;}
+.tabs{display:flex;border:0.5px solid var(--bg3);border-radius:var(--r);overflow:hidden;margin-bottom:1.75rem;transition:border-color var(--t);}
+.tab-btn{flex:1;padding:9px;font-size:13px;color:var(--mist);background:none;border:none;cursor:pointer;font-family:var(--font-ui);transition:all var(--t);}
+.tab-btn.on{background:var(--forest);color:#fff;font-weight:500;}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:1rem;}
+.fg label{font-family:var(--font-code);font-size:10px;color:var(--mist);text-transform:uppercase;letter-spacing:.3px;}
+.fg input{font-family:var(--font-ui);font-size:14px;padding:10px 12px;border:0.5px solid var(--bg3);border-radius:var(--r);background:var(--bg);color:var(--ink);outline:none;transition:all var(--t);}
+.fg input:focus{border-color:var(--forest);background:var(--card);}
+.submit-btn{width:100%;background:var(--forest);color:#fff;border:none;padding:12px;border-radius:var(--r);font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-ui);margin-top:.5rem;transition:background var(--t);}
+.submit-btn:hover{background:var(--forest-mid);}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;}
+.errmsg{background:var(--err-bg);color:var(--err);font-size:12px;padding:10px 12px;border-radius:var(--r);margin-bottom:1rem;display:none;border-left:3px solid var(--err);}
+.divider{display:flex;align-items:center;gap:.75rem;margin:1.25rem 0;}
+.divider-line{flex:1;height:0.5px;background:var(--bg3);}
+.divider span{font-size:11px;color:var(--faint);}
+.google-btn{width:100%;background:var(--bg);color:var(--ink);border:0.5px solid var(--bg3);padding:11px;border-radius:var(--r);font-size:13px;cursor:pointer;font-family:var(--font-ui);display:flex;align-items:center;justify-content:center;gap:8px;transition:all var(--t);}
+.google-btn:hover{border-color:var(--forest);background:var(--bg2);}
+.foot-note{text-align:center;margin-top:1.5rem;font-size:12px;color:var(--mist);}
+.loading{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index.html" class="back-link">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 11L5 7l4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Volver al inicio
+  </a>
+  <button class="theme-btn" onclick="toggleTheme()">
+    <svg id="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" style="display:none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <svg id="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+  </button>
+</div>
+
+<main class="main">
+  <div class="card">
+    <div class="logo-wrap">
+      <div class="logo-icon">
+        <svg width="26" height="26" viewBox="0 0 18 18" fill="none">
+          <path d="M9 1.5C6 1.5 3.5 4 3.5 6.5c0 3.5 3 5.5 5.5 9 2.5-3.5 5.5-5.5 5.5-9C14.5 4 12 1.5 9 1.5z" fill="white" opacity=".92"/>
+          <path d="M9 5.5v7M6.5 9h5" stroke="#52B788" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand">Plati<em>App</em></div>
+      <div class="brand-sub">Platilab · Palmira, Colombia</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn on" id="tab-login" onclick="showTab('login')">Ingresar</button>
+      <button class="tab-btn" id="tab-register" onclick="showTab('register')">Registrarse</button>
+    </div>
+
+    <div id="errmsg" class="errmsg"></div>
+
+    <!-- LOGIN -->
+    <div id="form-login">
+      <div class="fg"><label>Correo electrónico</label><input type="email" id="login-email" placeholder="tu@correo.com" autocomplete="email"/></div>
+      <div class="fg"><label>Contraseña</label><input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password"/></div>
+      <button class="submit-btn" id="login-btn" onclick="doLogin()">Ingresar</button>
+      <div class="divider"><div class="divider-line"></div><span>o continúa con</span><div class="divider-line"></div></div>
+      <button class="google-btn" onclick="doGoogle()">
+        <svg width="18" height="18" viewBox="0 0 18 18"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 01-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z" fill="#34A853"/><path d="M3.964 10.71A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z" fill="#EA4335"/></svg>
+        Continuar con Google
+      </button>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="form-register" style="display:none;">
+      <div class="fg"><label>Nombre completo</label><input type="text" id="reg-name" placeholder="Tu nombre" autocomplete="name"/></div>
+      <div class="fg"><label>Correo electrónico</label><input type="email" id="reg-email" placeholder="tu@correo.com" autocomplete="email"/></div>
+      <div class="fg"><label>Contraseña</label><input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres" autocomplete="new-password"/></div>
+      <button class="submit-btn" id="reg-btn" onclick="doRegister()">Crear cuenta</button>
+    </div>
+
+    <div class="foot-note">Platilab · La ciencia de la paciencia</div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+const SUPA_URL='https://egxrfruhqzbasyerdm.supabase.co';
+const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVneHJmcnVocXpiYXN5ZHhlcmRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyMzI1MzYsImV4cCI6MjA4OTgwODUzNn0.kpdklxKrrdTnm3RNeetqX8s1K8ORyB3g7sIqeAOzl5A';
+const ADMIN_EMAIL='vmbarreto.pro@gmail.com';
+const sb=supabase.createClient(SUPA_URL,SUPA_KEY);
+
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');localStorage.setItem('platiapp-theme',d?'light':'dark');updateIcon();}
+function updateIcon(){const d=document.documentElement.getAttribute('data-theme')==='dark';document.getElementById('icon-sun').style.display=d?'block':'none';document.getElementById('icon-moon').style.display=d?'none':'block';}
+const saved=localStorage.getItem('platiapp-theme')||'light';
+document.documentElement.setAttribute('data-theme',saved);updateIcon();
+
+function showTab(t){
+  document.getElementById('form-login').style.display=t==='login'?'':'none';
+  document.getElementById('form-register').style.display=t==='register'?'':'none';
+  document.getElementById('tab-login').classList.toggle('on',t==='login');
+  document.getElementById('tab-register').classList.toggle('on',t==='register');
+  showErr('');
+}
+
+function showErr(msg){const el=document.getElementById('errmsg');el.textContent=msg;el.style.display=msg?'block':'none';}
+function setLoading(btnId,loading){const btn=document.getElementById(btnId);btn.disabled=loading;btn.innerHTML=loading?'<span class="loading"></span>':btnId==='login-btn'?'Ingresar':'Crear cuenta';}
+
+function redirect(email){window.location.href=email===ADMIN_EMAIL?'admin.html':'client.html';}
+
+async function doLogin(){
+  const email=document.getElementById('login-email').value.trim();
+  const pass=document.getElementById('login-pass').value;
+  if(!email||!pass){showErr('Por favor completa todos los campos.');return;}
+  setLoading('login-btn',true);showErr('');
+  const{data,error}=await sb.auth.signInWithPassword({email,password:pass});
+  setLoading('login-btn',false);
+  if(error){showErr(error.message==='Invalid login credentials'?'Correo o contraseña incorrectos.':error.message);return;}
+  redirect(data.user.email);
+}
+
+async function doRegister(){
+  const name=document.getElementById('reg-name').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const pass=document.getElementById('reg-pass').value;
+  if(!name||!email||!pass){showErr('Por favor completa todos los campos.');return;}
+  if(pass.length<6){showErr('La contraseña debe tener mínimo 6 caracteres.');return;}
+  setLoading('reg-btn',true);showErr('');
+  const{data,error}=await sb.auth.signUp({email,password:pass,options:{data:{name}}});
+  setLoading('reg-btn',false);
+  if(error){showErr(error.message);return;}
+  if(data.user&&!data.session){showErr('¡Cuenta creada! Revisa tu correo para confirmar tu cuenta.');return;}
+  if(data.user){redirect(data.user.email);}
+}
+
+async function doGoogle(){
+  const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+'/admin.html'}});
+  if(error)showErr(error.message);
+}
+
+sb.auth.getSession().then(({data:{session}})=>{
+  if(session)redirect(session.user.email);
+});
+
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const t=document.getElementById('tab-login').classList.contains('on');if(t)doLogin();else doRegister();}});
+</script>
+</body>
+</html>

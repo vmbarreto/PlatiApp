@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Mis Plantas · PlatiApp</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Geist+Mono:wght@400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#FAF7F2;--bg2:#F0EBE2;--bg3:#E2DBD0;
+  --ink:#1C1917;--mist:#9B9387;--faint:#C4B9A8;
+  --forest:#1B4332;--forest-mid:#2D6A4F;
+  --mint:#52B788;--mint-bright:#74C69D;
+  --clay:#B5621E;--lavender:#7F77DD;--card:#fff;
+  --t:.3s ease;
+  --font-brand:'Marcellus',serif;--font-ui:'Outfit',sans-serif;--font-code:'Geist Mono',monospace;
+  --r:10px;--rl:16px;--rxl:20px;
+}
+[data-theme="dark"]{
+  --bg:#0F0E0C;--bg2:#181611;--bg3:#252218;
+  --ink:#F0EAE0;--mist:#8A8070;--faint:#3A3730;
+  --forest:#52B788;--forest-mid:#74C69D;
+  --mint:#74C69D;--mint-bright:#95D9B8;
+  --clay:#D4845A;--card:#1E1C18;
+}
+body{font-family:var(--font-ui);background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:2rem;transition:background var(--t),color var(--t);}
+.hdr{background:var(--bg);border-bottom:0.5px solid var(--bg3);position:sticky;top:0;z-index:50;transition:background var(--t),border-color var(--t);}
+.hdr-inner{max-width:900px;margin:0 auto;padding:.875rem 1.25rem;display:flex;justify-content:space-between;align-items:center;}
+.lw{display:flex;align-items:center;gap:9px;}
+.li{width:32px;height:32px;border-radius:9px;background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background var(--t);}
+.brand{font-family:var(--font-brand);font-size:20px;color:var(--forest);letter-spacing:.3px;transition:color var(--t);}
+.brand em{color:var(--mint);font-style:italic;}
+.tagline{font-size:10px;color:var(--mist);margin-top:2px;}
+.hdr-right{display:flex;align-items:center;gap:8px;}
+.user-pill{font-size:12px;color:var(--mist);background:var(--bg2);padding:4px 10px;border-radius:6px;font-family:var(--font-code);}
+.theme-btn{background:none;border:0.5px solid var(--bg3);border-radius:8px;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--mist);transition:all var(--t);}
+.theme-btn:hover{border-color:var(--forest);color:var(--forest);}
+.logout-btn{background:none;border:0.5px solid var(--bg3);padding:5px 12px;border-radius:var(--r);font-size:12px;color:var(--mist);cursor:pointer;font-family:var(--font-ui);transition:all var(--t);}
+.logout-btn:hover{color:var(--clay);border-color:var(--clay);}
+.wrap{max-width:900px;margin:0 auto;padding:1.5rem 1.25rem;}
+.welcome{margin-bottom:1.75rem;}
+.welcome-title{font-family:var(--font-brand);font-size:1.75rem;color:var(--ink);margin-bottom:4px;}
+.welcome-title em{color:var(--forest);font-style:italic;}
+.welcome-sub{font-size:13px;color:var(--mist);}
+.empty-state{text-align:center;padding:4rem 1rem;color:var(--faint);}
+.empty-icon{width:60px;height:60px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;border:0.5px solid var(--bg3);}
+.empty-title{font-family:var(--font-brand);font-size:1.25rem;color:var(--mist);margin-bottom:.5rem;}
+.empty-desc{font-size:13px;line-height:1.7;max-width:320px;margin:0 auto;}
+.wa-link{display:inline-flex;align-items:center;gap:6px;margin-top:1rem;color:#25D366;font-size:13px;text-decoration:none;font-weight:500;}
+.plants-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;}
+.plant-card{background:var(--card);border:0.5px solid var(--bg3);border-radius:var(--rl);overflow:hidden;cursor:pointer;transition:all var(--t);}
+.plant-card:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(28,25,23,.1);}
+.plant-card-top{background:var(--forest);padding:1.25rem;transition:background var(--t);}
+.pc-cod{font-family:var(--font-code);font-size:11px;color:var(--mint-bright);font-weight:500;margin-bottom:4px;}
+.pc-esp{font-family:var(--font-brand);font-style:italic;font-size:16px;color:#fff;line-height:1.2;}
+.pc-sub{font-size:11px;color:rgba(255,255,255,.5);margin-top:2px;}
+.plant-card-body{padding:1rem 1.125rem;}
+.pc-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.75rem;}
+.pc-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;background:var(--bg2);font-size:10px;color:var(--ink);font-family:var(--font-ui);border:0.5px solid var(--bg3);}
+.pc-lastupdate{font-size:11px;color:var(--faint);font-family:var(--font-code);}
+.pc-btn{width:100%;background:var(--bg2);color:var(--forest);border:0.5px solid var(--bg3);padding:8px;border-radius:var(--r);font-size:12px;cursor:pointer;font-family:var(--font-ui);font-weight:500;margin-top:.75rem;transition:all var(--t);}
+.pc-btn:hover{background:var(--forest);color:#fff;border-color:var(--forest);}
+.loading-wrap{text-align:center;padding:4rem;color:var(--mist);}
+.spinner{width:32px;height:32px;border:2px solid var(--bg3);border-top-color:var(--forest);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 1rem;}
+@keyframes spin{to{transform:rotate(360deg);}}
+/* MODAL */
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:1.5rem 1rem;z-index:200;overflow-y:auto;}
+.modal{background:var(--bg);border-radius:var(--rxl);border:0.5px solid var(--bg3);width:100%;max-width:620px;transition:background var(--t),border-color var(--t);}
+.mhdr{background:var(--forest);border-radius:var(--rxl) var(--rxl) 0 0;padding:1.25rem 1.5rem;transition:background var(--t);}
+.mhdr-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.mcod{font-family:var(--font-code);font-size:12px;color:var(--mint-bright);font-weight:500;margin-bottom:4px;}
+.mesp{font-family:var(--font-brand);font-style:italic;font-size:20px;color:#fff;line-height:1.2;}
+.mclose{background:rgba(255,255,255,.1);border:none;border-radius:50%;width:28px;height:28px;font-size:16px;cursor:pointer;color:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;}
+.mclose:hover{background:rgba(255,255,255,.2);color:#fff;}
+.mchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.mchip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 6px;border-radius:4px;background:rgba(255,255,255,.1);}
+.mchip-txt{font-size:10px;color:rgba(255,255,255,.8);font-family:var(--font-ui);}
+.mchip-days{font-family:var(--font-code);font-size:10px;color:rgba(255,255,255,.5);padding:2px 7px;background:rgba(255,255,255,.07);border-radius:3px;}
+.macts{display:flex;gap:8px;padding:1rem 1.5rem;background:var(--card);border-bottom:0.5px solid var(--bg3);flex-wrap:wrap;transition:background var(--t),border-color var(--t);}
+.bact-p{background:var(--mint-bright);color:var(--forest);border:none;padding:7px 14px;border-radius:var(--r);font-size:12px;cursor:pointer;font-weight:500;font-family:var(--font-ui);}
+.bact-s{background:none;color:var(--mist);border:0.5px solid var(--bg3);padding:7px 14px;border-radius:var(--r);font-size:12px;cursor:pointer;font-family:var(--font-ui);}
+.mbody{padding:1.25rem 1.5rem 1.5rem;background:var(--bg);border-radius:0 0 var(--rxl) var(--rxl);transition:background var(--t);}
+.tl-sep{font-family:var(--font-code);font-size:9px;color:var(--faint);text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:8px;margin:1rem 0 .625rem;}
+.tl-sep::after{content:'';flex:1;height:0.5px;background:var(--bg3);}
+.hlist{display:flex;flex-direction:column;}
+.hitem{display:flex;gap:10px;padding:.875rem 0;border-bottom:0.5px solid var(--bg3);}
+.hitem:last-child{border-bottom:none;}
+.hline{display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+.hdot{width:9px;height:9px;border-radius:50%;}
+.hconn{width:1px;background:var(--bg3);flex:1;min-height:12px;margin:3px 0;}
+.hbody{flex:1;min-width:0;}
+.hfecha{font-family:var(--font-code);font-size:10px;color:var(--faint);margin-bottom:3px;}
+.htxt{font-size:13px;color:var(--ink);line-height:1.5;}
+.himg{margin-top:8px;width:100%;max-height:220px;object-fit:cover;border-radius:var(--r);cursor:pointer;border:0.5px solid var(--bg3);}
+.ne-block{margin-top:1rem;background:var(--card);border-radius:var(--rl);border:0.5px solid var(--bg3);padding:1rem;transition:background var(--t),border-color var(--t);}
+.ne-title{font-family:var(--font-code);font-size:9px;color:var(--mist);text-transform:uppercase;letter-spacing:.4px;margin-bottom:.75rem;}
+.ne-row{display:flex;gap:8px;align-items:flex-end;}
+.ne-row textarea{flex:1;font-family:var(--font-ui);font-size:13px;padding:8px 10px;border:0.5px solid var(--bg3);border-radius:var(--r);background:var(--bg);color:var(--ink);outline:none;resize:vertical;min-height:52px;transition:all var(--t);}
+.ne-row textarea:focus{border-color:var(--forest);background:var(--card);}
+.ne-btns{display:flex;flex-direction:column;gap:6px;}
+.ne-btns button{font-size:12px;padding:7px 10px;border-radius:var(--r);cursor:pointer;font-family:var(--font-ui);}
+.breg{background:var(--forest);color:#fff;border:none;font-weight:500;}
+.breg:hover{background:var(--forest-mid);}
+.bfoto{background:none;border:0.5px solid var(--bg3);color:var(--mist);}
+.nprev{margin-top:.75rem;}
+.nprev img{width:100%;max-height:90px;object-fit:cover;border-radius:var(--r);}
+.nprevrow{display:flex;align-items:center;gap:6px;margin-top:4px;}
+.nprevrow span{font-size:11px;color:var(--mist);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nprevrow button{font-size:11px;background:none;border:none;color:#A32D2D;cursor:pointer;}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:400;cursor:pointer;}
+.lb img{max-width:92vw;max-height:88vh;border-radius:var(--r);object-fit:contain;}
+@media(max-width:540px){.plants-grid{grid-template-columns:1fr;}.ne-row{flex-direction:column;}.ne-btns{flex-direction:row;}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-inner">
+    <div class="lw">
+      <div class="li"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1.5C6 1.5 3.5 4 3.5 6.5c0 3.5 3 5.5 5.5 9 2.5-3.5 5.5-5.5 5.5-9C14.5 4 12 1.5 9 1.5z" fill="white" opacity=".92"/><path d="M9 5.5v7M6.5 9h5" stroke="#52B788" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+      <div><div class="brand">Plati<em>App</em></div><div class="tagline">Tus plantas</div></div>
+    </div>
+    <div class="hdr-right">
+      <span class="user-pill" id="user-pill"></span>
+      <button class="theme-btn" onclick="toggleTheme()">
+        <svg id="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" style="display:none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg id="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button class="logout-btn" onclick="doLogout()">Salir</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="welcome">
+    <div class="welcome-title">Mis <em>Platycerium</em></div>
+    <div class="welcome-sub" id="welcome-sub">Cargando tus plantas…</div>
+  </div>
+  <div id="content">
+    <div class="loading-wrap"><div class="spinner"></div><div>Cargando…</div></div>
+  </div>
+</div>
+
+<div id="ovl" class="ovl" style="display:none;" onclick="closeOvl(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mhdr">
+      <div class="mhdr-top"><div><div class="mcod" id="m-cod"></div><div class="mesp" id="m-esp"></div></div><button class="mclose" onclick="closeModal()">✕</button></div>
+      <div class="mchips" id="m-chips"></div>
+    </div>
+    <div class="macts">
+      <button class="bact-p" id="btn-dl">Descargar pasaporte</button>
+      <button class="bact-s" id="btn-cp">Copiar resumen</button>
+      <span id="cp-ok" style="font-size:11px;color:var(--mint);margin-left:4px;"></span>
+    </div>
+    <div class="mbody" id="mbody"></div>
+  </div>
+</div>
+
+<div id="lb" class="lb" style="display:none;" onclick="document.getElementById('lb').style.display='none'"><img id="lb-img"/></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+const SUPA_URL='https://egxrfruhqzbasyerdm.supabase.co';
+const SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVneHJmcnVocXpiYXN5ZHhlcmRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyMzI1MzYsImV4cCI6MjA4OTgwODUzNn0.kpdklxKrrdTnm3RNeetqX8s1K8ORyB3g7sIqeAOzl5A';
+const ADMIN_EMAIL='vmbarreto.pro@gmail.com';
+const sb=supabase.createClient(SUPA_URL,SUPA_KEY);
+let currentUser=null,allLotes=[],allPlantas=[],activePlantId=null,modalImg=null;
+
+function toggleTheme(){const h=document.documentElement;const d=h.getAttribute('data-theme')==='dark';h.setAttribute('data-theme',d?'light':'dark');localStorage.setItem('platiapp-theme',d?'light':'dark');updateIcon();}
+function updateIcon(){const d=document.documentElement.getAttribute('data-theme')==='dark';document.getElementById('icon-sun').style.display=d?'block':'none';document.getElementById('icon-moon').style.display=d?'none':'block';}
+const saved=localStorage.getItem('platiapp-theme')||'light';document.documentElement.setAttribute('data-theme',saved);updateIcon();
+
+async function init(){
+  const{data:{session}}=await sb.auth.getSession();
+  if(!session){window.location.href='login.html';return;}
+  if(session.user.email===ADMIN_EMAIL){window.location.href='admin.html';return;}
+  currentUser=session.user;
+  const name=currentUser.user_metadata?.name||currentUser.email.split('@')[0];
+  document.getElementById('user-pill').textContent=name;
+  document.getElementById('welcome-sub').textContent=`Bienvenido, ${name}`;
+  await loadData();
+}
+
+async function loadData(){
+  try{
+    const[r1,r2]=await Promise.all([
+      sb.from('store').select('value').eq('key','papp-lotes').single(),
+      sb.from('store').select('value').eq('key','papp-plantas').single()
+    ]);
+    allLotes=r1.data?.value||[];
+    allPlantas=(r2.data?.value||[]).filter(p=>p.assigned_user_id===currentUser.id);
+    renderPlantas();
+  }catch(e){document.getElementById('content').innerHTML='<div class="empty-state"><div class="empty-title">Error cargando datos</div></div>';}
+}
+
+function renderPlantas(){
+  if(!allPlantas.length){
+    document.getElementById('content').innerHTML=`
+      <div class="empty-state">
+        <div class="empty-icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 3C9.5 3 6 6.5 6 10c0 5.5 5 8.5 8 14 3-5.5 8-8.5 8-14 0-3.5-3.5-7-8-7z" stroke="var(--faint)" stroke-width="1.3" fill="none"/></svg></div>
+        <div class="empty-title">Aún no tienes plantas</div>
+        <div class="empty-desc">Cuando adquieras tu primer Platycerium de Platilab, aparecerá aquí con toda su historia.</div>
+        <a href="https://wa.me/573186911365?text=Hola,%20me%20interesa%20un%20Platycerium" target="_blank" class="wa-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/></svg>
+          Quiero un Platycerium
+        </a>
+      </div>`;
+    return;
+  }
+  const cards=allPlantas.map(p=>{
+    const lote=allLotes.find(l=>l.id===p.loteId);
+    const lastH=p.hist?.length?p.hist[p.hist.length-1]:null;
+    const dias=lote?diasD(lote.fecha):null;
+    return`<div class="plant-card" onclick="openModal(${p.id})">
+      <div class="plant-card-top">
+        <div class="pc-cod">${p.cod}</div>
+        <div class="pc-esp">${p.esp.replace('Platycerium ','P. ')}</div>
+        ${p.sub?`<div class="pc-sub">'${p.sub}'</div>`:''}
+      </div>
+      <div class="plant-card-body">
+        <div class="pc-meta">
+          ${lote?`<span class="pc-chip">${lote.proto}</span>`:''}
+          ${lote?`<span class="pc-chip">${lote.sus||''}</span>`:''}
+        </div>
+        ${lastH?`<div class="pc-lastupdate">Última nota: ${fmtD(lastH.f)}</div>`:''}
+        <div style="font-size:11px;color:var(--mint);margin-top:6px;font-weight:500;">${p.hist?.length||0} entrada${(p.hist?.length||0)!==1?'s':''} en historial</div>
+        <button class="pc-btn">Ver historia completa →</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('content').innerHTML=`<div class="plants-grid">${cards}</div>`;
+}
+
+function openModal(id){
+  activePlantId=id;
+  const p=allPlantas.find(x=>x.id===id);if(!p)return;
+  const lote=allLotes.find(l=>l.id===p.loteId);
+  document.getElementById('m-cod').textContent=p.cod;
+  document.getElementById('m-esp').textContent=p.esp+(p.sub?` '${p.sub}'`:'');
+  const dias=lote?diasD(lote.fecha):null;
+  document.getElementById('m-chips').innerHTML=`
+    ${lote?`<div class="mchip"><span class="mchip-txt">${lote.proto}</span></div>`:''}
+    ${dias!==null?`<span class="mchip-days">${dias} días desde siembra</span>`:''}`;
+  document.getElementById('btn-dl').onclick=()=>downloadPassport(id);
+  document.getElementById('btn-cp').onclick=()=>copyPassport(id);
+  renderHistory(p,lote);
+  document.getElementById('ovl').style.display='flex';
+}
+
+function renderHistory(p,lote){
+  const all=[...(lote?.hist||[]).map(h=>({...h,_s:'lote'})),...(p.hist||[]).map(h=>({...h,_s:'planta'}))].sort((a,b)=>a.f.localeCompare(b.f));
+  let tl='';let lastS=null;
+  all.forEach(h=>{
+    if(h._s!==lastS){tl+=`<div class="tl-sep">${h._s==='lote'?'Origen del lote':'Historia de tu planta'}</div>`;lastS=h._s;}
+    const col={inicio:'var(--forest-mid)',nota:'var(--clay)',desc:'#E24B4A',estado:'#378ADD',venta:'var(--lavender)'}[h.tipo]||'var(--clay)';
+    tl+=`<div class="hitem"><div class="hline"><div class="hdot" style="background:${col};"></div><div class="hconn"></div></div><div class="hbody"><div class="hfecha">${fmtD(h.f)}</div><div class="htxt">${h.t}</div>${h.img?`<img src="${h.img}" class="himg" onclick="event.stopPropagation();document.getElementById('lb-img').src='${h.img}';document.getElementById('lb').style.display='flex'"/>`:''}  </div></div>`;
+  });
+  document.getElementById('mbody').innerHTML=`
+    <div style="font-family:var(--font-code);font-size:9px;color:var(--mist);text-transform:uppercase;letter-spacing:.4px;margin-bottom:.875rem;">Historial completo</div>
+    <div class="hlist">${tl}</div>
+    <div class="ne-block" style="margin-top:1rem;">
+      <div class="ne-title">Añadir una nota (tu progreso en casa)</div>
+      <div class="ne-row">
+        <textarea id="ne-txt" placeholder="Cómo va tu helecho, observaciones, cuidados…"></textarea>
+        <div class="ne-btns">
+          <button class="breg" onclick="addNote()">Guardar</button>
+          <button class="bfoto" onclick="document.getElementById('ne-img').click()">Foto</button>
+        </div>
+      </div>
+      <input type="file" id="ne-img" accept="image/*" style="display:none;" onchange="previewNe(this)"/>
+      <div id="ne-prev" class="nprev" style="display:none;"><img id="ne-thumb"/><div class="nprevrow"><span></span><button onclick="clearNe()">Quitar</button></div></div>
+    </div>`;
+}
+
+function previewNe(inp){if(!inp.files||!inp.files[0])return;const r=new FileReader();r.onload=e=>{modalImg=e.target.result;document.getElementById('ne-thumb').src=e.target.result;document.getElementById('ne-prev').style.display='block';};r.readAsDataURL(inp.files[0]);}
+function clearNe(){modalImg=null;document.getElementById('ne-img').value='';document.getElementById('ne-prev').style.display='none';}
+
+async function addNote(){
+  const txt=document.getElementById('ne-txt')?.value.trim();
+  if(!activePlantId||(!txt&&!modalImg))return;
+  const p=allPlantas.find(x=>x.id===activePlantId);if(!p)return;
+  if(!p.hist)p.hist=[];
+  p.hist.push({f:hoy(),t:txt||'(sin texto)',tipo:'nota',img:modalImg||null});
+  const{error}=await sb.from('store').upsert({key:'papp-plantas',value:await getAllPlantas(),updated_at:new Date().toISOString()},{onConflict:'key'});
+  if(!error){
+    document.getElementById('ne-txt').value='';clearNe();
+    const lote=allLotes.find(l=>l.id===p.loteId);
+    renderHistory(p,lote);
+  }
+}
+
+async function getAllPlantas(){
+  const r=await sb.from('store').select('value').eq('key','papp-plantas').single();
+  const all=r.data?.value||[];
+  const idx=all.findIndex(x=>x.id===activePlantId);
+  if(idx>=0){const p=allPlantas.find(x=>x.id===activePlantId);if(p)all[idx]=p;}
+  return all;
+}
+
+function closeOvl(e){if(e.target.id==='ovl')closeModal();}
+function closeModal(){document.getElementById('ovl').style.display='none';activePlantId=null;modalImg=null;}
+
+function downloadPassport(plantId){
+  const p=allPlantas.find(x=>x.id===plantId);if(!p)return;
+  const lote=allLotes.find(l=>l.id===p.loteId);
+  const all=[...(lote?.hist||[]).map(h=>({...h,_s:'lote'})),...(p.hist||[]).map(h=>({...h,_s:'planta'}))].sort((a,b)=>a.f.localeCompare(b.f));
+  let rows='';let lastS=null;
+  all.forEach(h=>{if(h._s!==lastS){rows+=`<div class="sec">${h._s==='lote'?'Origen del lote':'Historia de tu planta'}</div>`;lastS=h._s;}const col={inicio:'#2D6A4F',nota:'#B5621E',desc:'#E24B4A',estado:'#378ADD',venta:'#7F77DD'}[h.tipo]||'#B5621E';rows+=`<div class="tli"><div class="dot" style="background:${col}"></div><div><div class="fecha">${fmtD(h.f)}</div><div class="txt">${h.t}</div>${h.img?`<img src="${h.img}" style="margin-top:8px;max-width:100%;border-radius:8px;"/>`:''}</div></div>`;});
+  const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pasaporte ${p.cod}</title><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Geist+Mono:wght@400;500&family=Outfit:wght@400;500&display=swap" rel="stylesheet"/><style>*{box-sizing:border-box;}body{font-family:'Outfit',sans-serif;max-width:600px;margin:0 auto;padding:2rem 1.5rem;color:#1C1917;background:#FAF7F2;}.app{font-family:'Geist Mono',monospace;font-size:10px;color:#9B9387;text-transform:uppercase;letter-spacing:1.5px;text-align:center;margin-bottom:.75rem;}.app em{color:#52B788;font-style:normal;}.code{font-family:'Geist Mono',monospace;font-size:2rem;font-weight:500;color:#2D6A4F;text-align:center;}.esp{font-family:'Marcellus',serif;font-style:italic;font-size:1.25rem;text-align:center;color:#1C1917;}.cli{font-size:12px;color:#9B9387;text-align:center;margin-top:4px;}.div{border:none;border-top:1.5px solid #1B4332;margin:1.5rem 0;}.sec{font-family:'Geist Mono',monospace;font-size:9px;color:#C4B9A8;text-transform:uppercase;letter-spacing:.5px;margin:1rem 0 .5rem;background:#EDE8DF;padding:3px 8px;border-radius:3px;display:inline-block;}.tli{display:flex;gap:12px;padding:.875rem 0;border-bottom:1px solid #E2DBD0;}.dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0;}.fecha{font-family:'Geist Mono',monospace;font-size:10px;color:#C4B9A8;margin-bottom:3px;}.txt{font-size:13px;line-height:1.6;color:#1C1917;}.footer{margin-top:2rem;border-top:1px solid #E2DBD0;padding-top:1rem;text-align:center;font-family:'Geist Mono',monospace;font-size:9px;color:#C4B9A8;}.footer em{color:#52B788;font-style:normal;}</style></head><body><div class="app">Plati<em>App</em> · Certificado de trazabilidad</div><div class="code">${p.cod}</div><div class="esp">${p.esp}${p.sub?` '${p.sub}'`:''}</div>${p.cliente?`<div class="cli">Registrada para: ${p.cliente}</div>`:''}<hr class="div"/>${rows}<div class="footer">Generado por Plati<em>App</em> · Platilab, Palmira, Colombia · ${fmtD(hoy())}</div></body></html>`;
+  const blob=new Blob([html],{type:'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`${p.cod}-pasaporte.html`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function copyPassport(plantId){
+  const p=allPlantas.find(x=>x.id===plantId);if(!p)return;
+  const lote=allLotes.find(l=>l.id===p.loteId);
+  let txt=`PASAPORTE PLATIAPP\n${'═'.repeat(32)}\nCódigo: ${p.cod}\nEspecie: ${p.esp}${p.sub?' ('+p.sub+')':''}\n${p.cliente?'Cliente: '+p.cliente+'\n':''}Lote origen: ${p.loteCod}\n\nHISTORIA\n${'─'.repeat(32)}\n`;
+  (lote?.hist||[]).forEach(h=>txt+=`[Lote]   ${fmtD(h.f)} — ${h.t}\n`);
+  (p.hist||[]).forEach(h=>txt+=`[Planta] ${fmtD(h.f)} — ${h.t}\n`);
+  navigator.clipboard.writeText(txt).then(()=>{const el=document.getElementById('cp-ok');if(el){el.textContent='¡Copiado!';setTimeout(()=>el.textContent='',2500);}});
+}
+
+async function doLogout(){await sb.auth.signOut();window.location.href='login.html';}
+function diasD(f){if(!f)return null;return Math.floor((Date.now()-new Date(f))/864e5);}
+function hoy(){return new Date().toISOString().slice(0,10);}
+function fmtD(s){if(!s)return'—';const[y,m,d]=s.split('-');return`${d} ${['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'][+m]} ${y}`;}
+init();
+</script>
+</body>
+</html>

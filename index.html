@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="description" content="Platilab — El Arte de Cultivar el Tiempo. Germinación de esporas de Platycerium en Palmira, Colombia."/>
+<title>Platilab · El Arte de Cultivar el Tiempo</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Geist+Mono:wght@400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#FAF7F2;--bg2:#F0EBE2;--bg3:#E2DBD0;
+  --ink:#1C1917;--mist:#9B9387;--faint:#C4B9A8;
+  --forest:#1B4332;--forest-mid:#2D6A4F;
+  --mint:#52B788;--mint-bright:#74C69D;
+  --clay:#B5621E;--card:#fff;
+  --shadow:0 2px 12px rgba(28,25,23,.08);
+  --t:.35s ease;
+  --font-brand:'Marcellus',serif;
+  --font-ui:'Outfit',sans-serif;
+  --font-code:'Geist Mono',monospace;
+  --r:10px;--rl:16px;
+}
+[data-theme="dark"]{
+  --bg:#0F0E0C;--bg2:#181611;--bg3:#252218;
+  --ink:#F0EAE0;--mist:#8A8070;--faint:#3A3730;
+  --forest:#52B788;--forest-mid:#74C69D;
+  --mint:#74C69D;--mint-bright:#95D9B8;
+  --clay:#D4845A;--card:#1E1C18;
+  --shadow:0 2px 12px rgba(0,0,0,.35);
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-ui);background:var(--bg);color:var(--ink);transition:background var(--t),color var(--t);overflow-x:hidden;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--bg);border-bottom:0.5px solid var(--bg3);transition:background var(--t),border-color var(--t);}
+.nav-inner{max-width:1100px;margin:0 auto;padding:.875rem 1.5rem;display:flex;justify-content:space-between;align-items:center;}
+.nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;}
+.nav-icon{width:32px;height:32px;border-radius:9px;background:var(--forest);display:flex;align-items:center;justify-content:center;transition:background var(--t);}
+.nav-brand{font-family:var(--font-brand);font-size:20px;color:var(--forest);letter-spacing:.3px;transition:color var(--t);}
+.nav-brand em{color:var(--mint);font-style:italic;}
+.nav-links{display:flex;align-items:center;gap:2rem;}
+.nav-links a{font-size:13px;color:var(--mist);text-decoration:none;transition:color var(--t);}
+.nav-links a:hover{color:var(--ink);}
+.nav-actions{display:flex;align-items:center;gap:10px;}
+.theme-btn{background:none;border:0.5px solid var(--bg3);border-radius:8px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--t);color:var(--mist);}
+.theme-btn:hover{border-color:var(--forest);color:var(--forest);}
+.login-btn{background:var(--forest);color:#fff;border:none;padding:7px 18px;border-radius:var(--r);font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-ui);text-decoration:none;transition:background var(--t);}
+.login-btn:hover{background:var(--forest-mid);}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8rem 1.5rem 4rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.hero-leaf{position:absolute;opacity:.04;font-size:220px;font-family:var(--font-brand);}
+[data-theme="dark"] .hero-leaf{opacity:.06;}
+.hero-leaf-1{top:-40px;left:-60px;transform:rotate(-20deg);color:var(--forest);}
+.hero-leaf-2{bottom:-60px;right:-40px;transform:rotate(15deg);color:var(--forest);}
+.hero-eyebrow{font-family:var(--font-code);font-size:11px;color:var(--mint);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.5rem;animation:fadeUp .8s ease both;}
+.hero-title{font-family:var(--font-brand);font-size:clamp(2.5rem,6vw,4.5rem);color:var(--forest);line-height:1.1;margin-bottom:1.25rem;letter-spacing:-.5px;animation:fadeUp .8s .1s ease both;transition:color var(--t);}
+.hero-title em{color:var(--mint);font-style:italic;}
+.hero-tagline{font-family:var(--font-brand);font-style:italic;font-size:clamp(1rem,2vw,1.375rem);color:var(--mist);margin-bottom:2rem;max-width:600px;line-height:1.6;animation:fadeUp .8s .2s ease both;}
+.hero-desc{font-size:15px;color:var(--mist);max-width:540px;line-height:1.8;margin-bottom:2.5rem;animation:fadeUp .8s .3s ease both;}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fadeUp .8s .4s ease both;}
+.btn-primary{background:var(--forest);color:#fff;border:none;padding:12px 28px;border-radius:var(--r);font-size:14px;font-weight:500;cursor:pointer;font-family:var(--font-ui);text-decoration:none;display:inline-block;transition:background var(--t),transform .15s;}
+.btn-primary:hover{background:var(--forest-mid);transform:translateY(-1px);}
+.btn-secondary{background:none;border:1px solid var(--bg3);color:var(--ink);padding:12px 28px;border-radius:var(--r);font-size:14px;cursor:pointer;font-family:var(--font-ui);text-decoration:none;display:inline-block;transition:all var(--t);}
+.btn-secondary:hover{border-color:var(--forest);color:var(--forest);}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;animation:fadeUp .8s .6s ease both;}
+.hero-scroll span{font-family:var(--font-code);font-size:9px;color:var(--faint);letter-spacing:1px;text-transform:uppercase;}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--faint),transparent);animation:scrollPulse 2s ease infinite;}
+
+/* ── SECTION COMMON ── */
+.section{max-width:1100px;margin:0 auto;padding:5rem 1.5rem;}
+.section-eyebrow{font-family:var(--font-code);font-size:10px;color:var(--mint);letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;}
+.section-title{font-family:var(--font-brand);font-size:clamp(1.75rem,3vw,2.75rem);color:var(--ink);line-height:1.2;margin-bottom:1.25rem;letter-spacing:-.3px;}
+.section-title em{color:var(--forest);font-style:italic;}
+.section-desc{font-size:15px;color:var(--mist);max-width:560px;line-height:1.8;}
+
+/* ── MISION ── */
+.mision{background:var(--bg2);border-top:0.5px solid var(--bg3);border-bottom:0.5px solid var(--bg3);transition:background var(--t),border-color var(--t);}
+.mision-inner{max-width:800px;margin:0 auto;padding:5rem 1.5rem;text-align:center;}
+.mision-quote{font-family:var(--font-brand);font-style:italic;font-size:clamp(1.125rem,2vw,1.5rem);color:var(--forest);line-height:1.7;margin-bottom:2rem;transition:color var(--t);}
+.mision-text{font-size:15px;color:var(--mist);line-height:1.9;margin-bottom:1.25rem;}
+.mision-tagline{font-family:var(--font-code);font-size:13px;color:var(--mint);letter-spacing:1px;margin-top:2rem;}
+
+/* ── HOW IT WORKS ── */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:3rem;}
+.step-card{background:var(--card);border:0.5px solid var(--bg3);border-radius:var(--rl);padding:2rem 1.5rem;transition:all var(--t);position:relative;overflow:hidden;}
+.step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--forest);transition:background var(--t);}
+.step-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+.step-num{font-family:var(--font-brand);font-size:3rem;color:var(--bg3);line-height:1;margin-bottom:.75rem;transition:color var(--t);}
+.step-title{font-family:var(--font-brand);font-size:1.25rem;color:var(--ink);margin-bottom:.75rem;}
+.step-desc{font-size:13px;color:var(--mist);line-height:1.7;}
+.step-icon{width:44px;height:44px;background:var(--bg2);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;transition:background var(--t);}
+
+/* ── STATS ── */
+.stats-bar{background:var(--forest);padding:3rem 1.5rem;transition:background var(--t);}
+.stats-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2rem;text-align:center;}
+.stat-num{font-family:var(--font-brand);font-size:2.5rem;color:#fff;line-height:1;margin-bottom:.375rem;}
+.stat-num em{color:var(--mint-bright);font-style:normal;}
+.stat-lbl{font-family:var(--font-code);font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;}
+
+/* ── TRAZABILIDAD ── */
+.traz-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem;}
+.traz-visual{background:var(--card);border:0.5px solid var(--bg3);border-radius:var(--rl);padding:1.5rem;transition:all var(--t);}
+.traz-passport-mock{background:var(--forest);border-radius:var(--rl);padding:1.25rem;margin-bottom:1rem;}
+.tpm-eyebrow{font-family:var(--font-code);font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.tpm-code{font-family:var(--font-code);font-size:1.125rem;font-weight:500;color:var(--mint-bright);letter-spacing:.5px;}
+.tpm-esp{font-family:var(--font-brand);font-style:italic;font-size:15px;color:#fff;margin-top:3px;}
+.traz-timeline{display:flex;flex-direction:column;gap:0;}
+.tl-item{display:flex;gap:10px;padding:.625rem 0;}
+.tl-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);flex-shrink:0;margin-top:4px;}
+.tl-dot.clay{background:var(--clay);}
+.tl-dot.lav{background:#7F77DD;}
+.tl-line-wrap{display:flex;flex-direction:column;align-items:center;gap:0;flex-shrink:0;}
+.tl-conn{width:1px;background:var(--bg3);height:12px;}
+.tl-f{font-family:var(--font-code);font-size:9px;color:var(--faint);}
+.tl-t{font-size:12px;color:var(--ink);}
+.traz-steps{display:flex;flex-direction:column;gap:1.5rem;}
+.traz-step{display:flex;gap:1rem;align-items:flex-start;}
+.traz-step-num{width:36px;height:36px;border-radius:50%;background:var(--forest);color:#fff;font-family:var(--font-brand);font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background var(--t);}
+.traz-step-title{font-family:var(--font-brand);font-size:1.125rem;color:var(--ink);margin-bottom:4px;}
+.traz-step-desc{font-size:13px;color:var(--mist);line-height:1.6;}
+
+/* ── CONTACT ── */
+.contact-section{background:var(--bg2);border-top:0.5px solid var(--bg3);transition:background var(--t),border-color var(--t);}
+.contact-inner{max-width:600px;margin:0 auto;padding:5rem 1.5rem;text-align:center;}
+.wa-btn{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;padding:14px 28px;border-radius:var(--r);font-size:15px;font-weight:500;text-decoration:none;margin-top:1.5rem;transition:all var(--t);}
+.wa-btn:hover{background:#1da851;transform:translateY(-2px);}
+.wa-icon{width:22px;height:22px;}
+
+/* ── FOOTER ── */
+footer{border-top:0.5px solid var(--bg3);padding:2rem 1.5rem;text-align:center;transition:border-color var(--t);}
+footer p{font-family:var(--font-code);font-size:11px;color:var(--faint);}
+footer em{color:var(--mint);font-style:normal;}
+
+/* ── WHATSAPP FLOAT ── */
+.wa-float{position:fixed;bottom:1.75rem;right:1.75rem;width:54px;height:54px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(37,211,102,.4);z-index:90;text-decoration:none;transition:transform var(--t);}
+.wa-float:hover{transform:scale(1.1);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes scrollPulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .traz-grid{grid-template-columns:1fr;}
+  .hero-title{font-size:2.25rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M9 1.5C6 1.5 3.5 4 3.5 6.5c0 3.5 3 5.5 5.5 9 2.5-3.5 5.5-5.5 5.5-9C14.5 4 12 1.5 9 1.5z" fill="white" opacity=".92"/>
+          <path d="M9 5.5v7M6.5 9h5" stroke="#52B788" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="nav-brand">Plati<em>App</em></div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#mision">Nuestra historia</a>
+      <a href="#trazabilidad">Trazabilidad</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-btn" id="theme-btn" title="Cambiar tema" onclick="toggleTheme()">
+        <svg id="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" style="display:none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg id="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <a href="login.html" class="login-btn">Ingresar</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-leaf hero-leaf-1">🌿</div>
+    <div class="hero-leaf hero-leaf-2">🌿</div>
+  </div>
+  <div class="hero-eyebrow">Palmira, Colombia · Desde 2026</div>
+  <h1 class="hero-title">El Arte de<br>Cultivar el <em>Tiempo</em></h1>
+  <p class="hero-tagline">La ciencia de la paciencia, el arte de germinar.</p>
+  <p class="hero-desc">En la quietud de cada recipiente, ocurre un milagro invisible. Aquí documentamos la obra maestra de la naturaleza: la transformación de una simple espora en un majestuoso helecho cuerno de alce.</p>
+  <div class="hero-ctas">
+    <a href="login.html" class="btn-primary">Ver mis plantas</a>
+    <a href="#trazabilidad" class="btn-secondary">Cómo funciona</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Descubrir</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div><div class="stat-num"><em>8</em></div><div class="stat-lbl">Lotes activos</div></div>
+    <div><div class="stat-num"><em>5</em></div><div class="stat-lbl">Especies</div></div>
+    <div><div class="stat-num"><em>100%</em></div><div class="stat-lbl">Trazabilidad</div></div>
+    <div><div class="stat-num"><em>∞</em></div><div class="stat-lbl">Paciencia</div></div>
+  </div>
+</div>
+
+<!-- MISIÓN -->
+<div class="mision" id="mision">
+  <div class="mision-inner reveal">
+    <div class="section-eyebrow">Nuestra historia</div>
+    <h2 class="section-title" style="text-align:center;">Platilab</h2>
+    <p class="mision-quote">"Bajo la brisa cálida de Palmira, enfocamos nuestra mirada en lo diminuto."</p>
+    <p class="mision-text">Somos testigos de la paciencia y la resistencia, celebrando el asombro de ver la vida abrirse paso, fotograma a fotograma. Cada lote es un experimento meticuloso, cada espora una promesa.</p>
+    <p class="mision-text">Nuestro método combina rigor científico con amor por lo natural — protocolos estandarizados, control de variables y un sistema de codificación que permite rastrear la historia y evolución de cada planta que llega a tus manos.</p>
+    <div class="mision-tagline">La ciencia de la paciencia, el arte de germinar.</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="trazabilidad">
+  <div class="section">
+    <div class="reveal">
+      <div class="section-eyebrow">Trazabilidad</div>
+      <h2 class="section-title">Cada planta tiene<br>su propia <em>historia</em></h2>
+      <p class="section-desc">Desde la primera espora hasta tus manos, documentamos cada etapa del proceso. Tu planta llega con un pasaporte completo de su vida.</p>
+    </div>
+    <div class="traz-grid reveal">
+      <div class="traz-steps">
+        <div class="traz-step">
+          <div class="traz-step-num">1</div>
+          <div>
+            <div class="traz-step-title">Siembra y registro</div>
+            <div class="traz-step-desc">Cada lote de esporas recibe un código único. Registramos la especie, el sustrato, el protocolo y la fecha exacta de siembra.</div>
+          </div>
+        </div>
+        <div class="traz-step">
+          <div class="traz-step-num">2</div>
+          <div>
+            <div class="traz-step-title">Seguimiento diario</div>
+            <div class="traz-step-desc">Documentamos cada etapa — incubación, gametos, gametofitos — con fotos y notas de observación. El proceso queda registrado.</div>
+          </div>
+        </div>
+        <div class="traz-step">
+          <div class="traz-step-num">3</div>
+          <div>
+            <div class="traz-step-title">Tu pasaporte de planta</div>
+            <div class="traz-step-desc">Cuando tu helecho llega a casa, recibe un código único. Con él puedes ver toda su historia, añadir notas y compartir su progreso.</div>
+          </div>
+        </div>
+      </div>
+      <div class="traz-visual">
+        <div class="traz-passport-mock">
+          <div class="tpm-eyebrow">PlatiApp · Trazabilidad</div>
+          <div class="tpm-code">SUP-C-2603-SUB-P01</div>
+          <div class="tpm-esp">Platycerium superbum 'Caracol'</div>
+        </div>
+        <div class="traz-timeline">
+          <div class="tl-item">
+            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:16px;"><div class="tl-dot"></div><div class="tl-conn" style="height:20px;"></div></div>
+            <div style="padding-left:8px;"><div class="tl-f">14 Mar 2026</div><div class="tl-t">Lote sembrado. Protocolo SUB. Coca hermética nueva.</div></div>
+          </div>
+          <div class="tl-item">
+            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:16px;"><div class="tl-dot clay"></div><div class="tl-conn" style="height:20px;"></div></div>
+            <div style="padding-left:8px;"><div class="tl-f">28 Mar 2026</div><div class="tl-t">Primeros gametofitos visibles. Desarrollo óptimo.</div></div>
+          </div>
+          <div class="tl-item">
+            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:16px;"><div class="tl-dot lav"></div></div>
+            <div style="padding-left:8px;"><div class="tl-f">10 Abr 2026</div><div class="tl-t">Planta registrada. Código único asignado.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS CARDS -->
+<div style="background:var(--bg2);border-top:0.5px solid var(--bg3);border-bottom:0.5px solid var(--bg3);transition:background .35s,border-color .35s;">
+  <div class="section">
+    <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+      <div class="section-eyebrow">El proceso</div>
+      <h2 class="section-title">De la espora<br>a tus <em>manos</em></h2>
+    </div>
+    <div class="steps-grid reveal">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">Incubación</div>
+        <div class="step-desc">Las esporas se siembran en sustratos especializados dentro de cocas herméticas. Humedad 100%, luz indirecta, temperatura ambiente de Palmira.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">Germinación</div>
+        <div class="step-desc">Aparecen los primeros gametos y luego los gametofitos — estructuras verdes que son la promesa de la planta. Cada avance queda documentado.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">Trasplante</div>
+        <div class="step-desc">Las plantas más fuertes se seleccionan para trasplante. Inicia el período de adaptación antes de estar listas para su nuevo hogar.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <div class="step-title">Tu Platycerium</div>
+        <div class="step-desc">Llega a tus manos con su pasaporte completo. Con PlatiApp puedes seguir documentando su crecimiento y compartir su historia.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contacto">
+  <div class="contact-inner reveal">
+    <div class="section-eyebrow">Contacto</div>
+    <h2 class="section-title" style="text-align:center;">¿Quieres un <em>Platycerium</em>?</h2>
+    <p style="font-size:15px;color:var(--mist);line-height:1.8;margin-bottom:.5rem;">Escríbenos por WhatsApp para conocer las especies disponibles, hacer tu pedido o resolver cualquier duda sobre el cuidado de tu helecho.</p>
+    <a href="https://wa.me/573186911365?text=Hola,%20me%20interesa%20un%20Platycerium%20de%20Platilab" target="_blank" class="wa-btn">
+      <svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Escribir a WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Platilab · Palmira, Colombia · Construido con <em>PlatiApp</em></p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/573186911365?text=Hola,%20me%20interesa%20un%20Platycerium%20de%20Platilab" target="_blank" class="wa-float" title="Escríbenos por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+function toggleTheme(){
+  const html=document.documentElement;
+  const dark=html.getAttribute('data-theme')==='dark';
+  html.setAttribute('data-theme',dark?'light':'dark');
+  localStorage.setItem('platiapp-theme',dark?'light':'dark');
+  updateThemeIcon();
+}
+function updateThemeIcon(){
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  document.getElementById('icon-sun').style.display=dark?'block':'none';
+  document.getElementById('icon-moon').style.display=dark?'none':'block';
+}
+const saved=localStorage.getItem('platiapp-theme')||'light';
+document.documentElement.setAttribute('data-theme',saved);
+updateThemeIcon();
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

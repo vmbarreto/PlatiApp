@@ -1,0 +1,16 @@
+{
+  "name": "PlatiApp",
+  "short_name": "PlatiApp",
+  "description": "Registro de germinación de esporas · Platilab",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#1B4332",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%231B4332'/><path d='M96 28C68 28 48 52 48 74c0 38 30 58 48 90 18-32 48-52 48-90 0-22-20-46-48-46z' fill='white' opacity='.92'/><path d='M96 62v68M70 96h52' stroke='%2352B788' stroke-width='10' stroke-linecap='round'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
